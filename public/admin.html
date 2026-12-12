@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Elshaaby Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Cairo:wght@500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F2FF;--card:#FFFFFF;--ink:#1D1236;--muted:#66587F;--line:#E3D8F7;--gold:#B79BFF;--tile:#EFE6FF;--gloss:linear-gradient(135deg,#6A2FE0,#C42A86);--sig:linear-gradient(135deg,#8A4DFF,#FF5FA8 55%,#38D9B0);--page:linear-gradient(180deg,#F7F2FF,#E8DCFF);--thbg:linear-gradient(180deg,#EFE6FF,#F7F2FF);--brand-ink:#FFFFFF;--cta1:#6A2FE0;--cta2:#C42A86;--a1:#8A4DFF;--a2:#FF5FA8;--a3:#38D9B0;--fh:"Poppins",system-ui,sans-serif;--fb:"Poppins",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#120B24;--card:#1B1233;--ink:#F3EEFF;--muted:#B8A9D9;--line:#352A57;--gold:#6E57B8;--tile:#241A41;--gloss:linear-gradient(135deg,#7C4DFF,#C42A86);--sig:linear-gradient(135deg,#7C5CFF,#FF4FD8 55%,#3DD9FF);--page:linear-gradient(180deg,#120B24,#1E1240);--thbg:linear-gradient(180deg,#241A41,#120B24);--brand-ink:#FFFFFF;--cta1:#7C4DFF;--cta2:#C42A86;--a1:#7C5CFF;--a2:#FF4FD8;--a3:#3DD9FF;--fh:"Poppins",system-ui,sans-serif;--fb:"Poppins",system-ui,sans-serif}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--page,var(--bg));color:var(--ink);font:15px/1.5 var(--fb)}
+h1,h2,h3{font-family:var(--fh);margin:0;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:500}
+.btn.pri{background:var(--gloss);color:var(--brand-ink);border:0;font-weight:600}
+
+input,select,textarea{padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);width:100%}
+.err{color:#c0392b;min-height:1.4em;font-size:.9rem;margin:0 0 8px}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 12px}.th2{width:124px;border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;display:flex;flex-direction:column;gap:5px}.th2 img{width:100%;height:92px;object-fit:cover;border-radius:6px}.th2 .btn{font-size:.75rem;padding:4px 8px}.ogrp{border:1px solid var(--line);border-radius:8px;padding:10px;margin:10px 0}
+.crow{display:grid;grid-template-columns:1fr 1fr 1fr 36px;gap:8px;margin-bottom:8px}.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}.pgrid textarea{resize:vertical}input[type=color]{padding:3px;height:42px}.dlg .tw{max-height:50vh;overflow:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.stat small{color:var(--muted);display:block}.stat b{font:700 1.7rem/1.25 var(--fh);background:var(--sig);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--ink)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tools input{flex:1;min-width:200px}.tools select{width:auto}
+.tw{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th,td{padding:12px 14px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--thbg)}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--tile)}tr:last-child td{border-bottom:0}
+.b{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:600;background:var(--tile);color:var(--muted)}
+.b.ok{background:#dff1e6;color:#1e6b3f}.b.warn{background:#f7e9c8;color:#7a5a12}.b.bad{background:#f8dcd8;color:#a3281b}.b.info{background:#dce8f7;color:#1f4f8a}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.dlg h2{font-size:1.9rem;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.x{border:0;background:none;font-size:1.8rem;line-height:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.grid2 h3{font-size:1.15rem;color:var(--gold);margin-bottom:4px}.grid2 p{margin:0}
+.items{border-top:1px solid var(--line);margin:10px 0}
+.items div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+label small{display:block;color:var(--muted);margin-bottom:4px}
+.refund{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.refund .row{align-items:end;margin:8px 0}.muted{color:var(--muted);margin:6px 0 10px;font-size:.9rem}.btn.danger{border-color:#c0392b;color:#c0392b}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:20}
+@media(max-width:700px){.crow,.pgrid{grid-template-columns:1fr}.crow .x{justify-self:end}}
+@media(max-width:560px){.grid2,.row{grid-template-columns:1fr}}
+.slrow{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}.slhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.slhead .grow{flex:1}
+.slbody{display:grid;grid-template-columns:150px 1fr;gap:12px}.slimg{display:flex;flex-direction:column;gap:6px;text-align:center;font-size:.82rem}.slimg img,.slimg .none{width:100%;aspect-ratio:16/9;border-radius:8px}.slimg img{object-fit:cover}.slimg .none{display:grid;place-items:center;border:1.5px dashed var(--line);color:var(--muted);padding:4px}
+.slgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.slcol{display:flex;flex-direction:column;gap:6px}.slcol input,.slcol textarea{width:100%}.sllink{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+@media(max-width:760px){.slbody,.slgrid{grid-template-columns:1fr}}
+
+/* ===== admin pages shown inside the app (the shared shell is in panel.css) ===== */
+.scrim{position:static;display:block;background:none;padding:0;z-index:auto}
+.dlg{max-width:none;max-height:none;overflow:visible;padding:26px 28px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 50px -34px rgba(40,20,90,.4)}
+.dlg .tw{max-height:calc(100vh - 330px);min-height:220px}.dlg td:last-child{padding-inline-end:18px}.dlg h2{font-size:1.5rem}.dlg h2.tophd{display:none}input[type=checkbox],input[type=radio]{width:auto;padding:0;accent-color:var(--cta1)}.slhead label{display:flex;align-items:center;gap:8px}.sllink select{width:auto;min-width:200px}.dlg .muted:first-child{margin-top:0}.dlg>h2 .x,.dlg [data-close]{display:none!important}
+.backlnk{display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--tile);color:var(--ink);font-weight:600;font-size:.88rem}.backlnk:hover{background:var(--card)}
+.stat{border-radius:16px}.stat b{font-size:1.5rem;word-break:break-word}a.btn{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}.tw{border-radius:16px}
+@media(max-width:1000px){.dlg{padding:20px 16px}}
+</style>
+<link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<section class="lg" id="login" hidden>
+  <div class="lg-hero">
+    <div class="lg-logo">Elshaaby</div>
+    <div>
+      <h2>Run your store with confidence</h2>
+      <p>Orders, products, merchants and payments, all in one calm place.</p>
+      <ul><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Orders, shipping and refunds</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Catalog, photos and the home carousel</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Merchants, commissions and payouts</li></ul>
+    </div>
+    <small>© 2026 Elshaaby · Store admin</small>
+  </div>
+  <div class="lg-side">
+    <div class="lg-card">
+      <div class="lg-badge"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 118 0v2.5M12 15v2"/></svg></div>
+      <h1>Welcome back</h1><p class="lg-sub">Sign in to manage your store</p>
+      <form id="lf">
+        <label for="pw">Password</label>
+        <div class="pwrap"><input type="password" id="pw" placeholder="Enter your admin password" autocomplete="current-password" required autofocus><button type="button" id="pwtoggle" class="pweye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button></div>
+        <p class="err" id="lerr" role="alert"></p>
+        <button class="btn pri big" id="lbtn">Sign in</button>
+      </form>
+      <p class="lg-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 118 0v2.5M12 15v2"/></svg> Private area. Only the store owner should sign in here.</p>
+    </div>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <aside class="side" id="side" aria-label="Admin menu">
+    <div class="sbrand"><span class="slogo">Elshaaby</span><span class="stag">Admin</span></div>
+    <nav class="snav">
+      <p class="sgrp">Overview</p>
+      <button class="sitem" id="navdash" data-tab="dashboard" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="9" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span></button>
+      <p class="sgrp">Sales</p>
+      <button class="sitem" id="navorders" data-tab="orders" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Orders</span></button>
+      <p class="sgrp">Catalog</p>
+      <button class="sitem" id="prods" data-tab="products" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/></svg><span>Products</span></button><button class="sitem" id="cats" data-tab="categories" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Categories</span></button><button class="sitem" id="slides" data-tab="carousel" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8M3 14l5-4 4 3 3-2 6 4"/></svg><span>Carousel</span></button>
+      <p class="sgrp">Marketplace</p>
+      <button class="sitem" id="merch" data-tab="merchants" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0A2.7 2.7 0 0020 9"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></svg><span>Merchants</span></button>
+      <p class="sgrp">Pricing</p>
+      <button class="sitem" id="sdg" data-tab="sdg" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.4-.8-1.3-1.2-2.5-1.2-1.5 0-2.5.8-2.5 1.9 0 2.7 5 1.3 5 4 0 1.1-1 1.9-2.5 1.9-1.3 0-2.3-.5-2.7-1.400M12 6v2M12 16v2"/></svg><span>Sudanese pound prices</span></button><button class="sitem" id="rates" data-tab="rates" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg><span>Exchange rates</span></button>
+    </nav>
+    <div class="sfoot"><a class="sitem" href="/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg><span>View store</span></a><button class="sitem" id="out" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H6a2 2 0 00-2 2v12a2 2 0 002 2h3M16 8l4 4-4 4M20 12H9"/></svg><span>Sign out</span></button></div>
+  </aside>
+  <div class="shade" id="shade" hidden></div>
+  <div class="content">
+    <div class="topbar"><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button><h1 id="ttl">Orders</h1></div>
+    <main>
+      <div id="dashView"></div>
+      <div id="ordersView" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search order number, name or email" aria-label="Search orders">
+      <select id="f" aria-label="Filter orders">
+        <option value="all">All orders</option><option value="ship">Needs shipping</option><option value="awaiting_payment">Awaiting payment</option>
+        <option value="cod_pending">COD to collect</option><option value="shipped">Shipped</option><option value="delivered">Delivered</option>
+        <option value="canceled">Canceled</option><option value="failed">Payment failed</option><option value="payment_review">Needs a payment check</option><option value="refunded">Refunded</option>
+      </select>
+      <button class="btn" id="rf">Refresh</button>
+      <a class="btn" href="/api/admin/export.csv">Export CSV</a>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Fulfillment</th></tr></thead>
+      <tbody id="rows"></tbody></table><div class="empty" id="none" hidden>No orders match.</div></div>
+  </div>
+      <div class="scrim" id="scrim" hidden><div class="dlg" id="dlg" role="region" aria-live="polite"></div></div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="dashboard.js"></script>
+<script>
+// If the shared style files did not load (for example the page was opened without the store, or panel.css was left behind), say so plainly instead of showing a broken page.
+if(typeof getComputedStyle==="function"&&!getComputedStyle(document.documentElement).getPropertyValue("--panel-ok").trim()){const w=document.createElement("div");w.id="stylewarn";w.setAttribute("role","alert");w.style.cssText="position:fixed;z-index:99;left:12px;right:12px;top:12px;padding:14px 18px;border-radius:12px;background:#fde4e2;color:#7a1d16;font:600 15px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)";w.textContent="This page is missing its style files (panel.css, dashboard.css, dashboard.js). Open it through the store, for example http://localhost:3000/admin, or keep those files in the same folder as this page.";document.body.appendChild(w)}
+
+const $=s=>document.querySelector(s);
+const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=(n,c)=>{if(n==null)return"–";c=c||"USD";try{return new Intl.NumberFormat("en",{style:"currency",currency:c,minimumFractionDigits:Number.isInteger(+n)?0:2,maximumFractionDigits:2}).format(n)}catch{return c+" "+n}};
+const PAY={paid:["Paid","ok"],cod_paid:["Paid (COD)","ok"],cod_pending:["COD pending","warn"],awaiting_payment:["Awaiting payment",""],failed:["Failed","bad"],partially_refunded:["Partly refunded","warn"],refunded:["Refunded","bad"],payment_review:["Check payment","bad"]};
+const FUL={new:["New","info"],shipped:["Shipped","warn"],delivered:["Delivered","ok"],canceled:["Canceled","bad"]};
+const badge=(m,k)=>{const [l,c]=m[k]||[k,""];return `<span class="b ${c}">${esc(l)}</span>`};
+let orders=[],timer;
+function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2000)}
+function showLogin(){$("#app").hidden=true;$("#login").hidden=false;clearInterval(timer)}
+async function api(p,o={}){const r=await fetch("/api/admin"+p,{credentials:"same-origin",headers:{"Content-Type":"application/json"},...o});let j={};try{j=await r.json()}catch{}
+ if(r.status===401){showLogin();throw new Error(j.error||"Please sign in.")}if(!r.ok)throw new Error(j.error||"Something went wrong.");return j}
+const paidish=o=>["paid","cod_paid","partially_refunded","refunded"].includes(o.status);
+const needsShip=o=>["paid","cod_pending","cod_paid","partially_refunded"].includes(o.status)&&o.fulfillment==="new";
+function by(arr,f){const m={};arr.forEach(o=>{const c=o.currency||"USD";m[c]=(m[c]||0)+f(o)});const e=Object.entries(m).filter(([,v])=>v);return e.length?e.map(([c,v])=>money(v,c)).join(" · "):money(0,"USD")}
+function stats(){const real=orders.filter(o=>!["awaiting_payment","failed"].includes(o.status));
+ $("#stats").innerHTML=[["Revenue (net of refunds)",by(orders.filter(paidish),o=>(o.total||0)-(o.refunded||0))],["Orders",real.length],["To ship",orders.filter(needsShip).length],["Cash to collect",by(orders.filter(o=>o.status==="cod_pending"),o=>o.total||0)]].map(([l,v])=>`<div class="stat"><small>${l}</small><b>${v}</b></div>`).join("")}
+function list(){const q=$("#q").value.trim().toLowerCase(),f=$("#f").value;
+ const l=orders.filter(o=>(!q||[o.orderNo,o.name,o.email].join(" ").toLowerCase().includes(q))&&(f==="all"||(f==="ship"?needsShip(o):f==="refunded"?["refunded","partially_refunded"].includes(o.status):["awaiting_payment","cod_pending","failed","payment_review"].includes(f)?o.status===f:o.fulfillment===f)));
+ $("#rows").innerHTML=l.map(o=>`<tr data-o="${esc(o.orderNo)}" tabindex="0"><td><strong>${esc(o.orderNo)}</strong></td><td>${o.createdAt||o.paidAt?esc(new Date(o.createdAt||o.paidAt).toLocaleString()):"–"}</td><td>${esc(o.name||"–")}<br><small style="color:var(--muted)">${esc(o.email||"")}</small></td><td>${(o.items||[]).reduce((a,i)=>a+i.qty,0)||"–"}</td><td>${money(o.total,o.currency)}</td><td>${badge(PAY,o.status)}</td><td>${badge(FUL,o.fulfillment)}</td></tr>`).join("");
+ $("#none").hidden=l.length>0}
+async function load(){api("/merchants").then(m=>{MER=m}).catch(()=>{});orders=await api("/orders");$("#login").hidden=true;$("#app").hidden=false;syncShell();stats();list();if(activeTab==="dashboard")loadDash(true)}
+function open(no){const o=orders.find(x=>x.orderNo===no);if(!o)return;const c=o.customer||{};
+ $("#dlg").innerHTML=`<h2>${esc(o.orderNo)}<button class="x" data-close aria-label="Close">×</button></h2>
+ <p>${badge(PAY,o.status)} ${badge(FUL,o.fulfillment)} <small class="muted">${esc(providerLabel(o))}</small></p>${o.flag?`<p class="err">⚠ ${esc(o.flagNote||o.flag)}</p>`:""}
+ <div class="grid2"><div><h3>Customer</h3><p>${esc(o.name)}<br>${esc(o.email)}<br>${esc(c.phone||"")}</p></div>
+ <div><h3>Ship to</h3><p>${esc(c.line1||"–")}${c.line2?"<br>"+esc(c.line2):""}<br>${esc([c.city,c.postal].filter(Boolean).join(", "))}<br>${esc(c.country||"")}</p></div></div>
+ <div class="items">${(o.items||[]).map(i=>`<div><span>${esc(i.qty)} × ${esc(i.name)}${i.variant?` <small class="muted">(${esc(i.variant.en)})</small>`:""}${i.merchantId?` <small class="muted">· sold by ${esc(merName(i.merchantId))}</small>`:""}</span>${i.total!=null?`<span>${money(i.total,o.currency)}</span>`:""}</div>`).join("")||'<div><span>No item details</span></div>'}<div><strong>Total</strong><strong>${money(o.total,o.currency)}</strong></div></div>
+ ${(o.parts||[]).length?`<h3 style="font-size:1.15rem;margin:12px 0 4px">Merchant shipments</h3><div class="items">${o.parts.map(x=>`<div><span>${esc(merName(x.merchantId))}</span><span>${badge(FUL,x.status)} ${esc(x.tracking||"")}</span></div>`).join("")}</div>`:""}
+ <div class="row"><label><small>Fulfillment</small><select id="fs">${Object.keys(FUL).map(k=>`<option value="${k}" ${k===o.fulfillment?"selected":""}>${FUL[k][0]}</option>`).join("")}</select></label>
+ <label><small>Tracking number</small><input id="tr" value="${esc(o.tracking||"")}" maxlength="100"></label></div>
+ ${(o.paymentIntent||o.paymentId)&&["paid","partially_refunded"].includes(o.status)?`<div class="refund"><h3>Refund</h3><p class="muted">${o.refunded?"Refunded so far: "+money(o.refunded,o.currency)+". ":""}Up to ${money((o.total||0)-(o.refunded||0),o.currency)} can still be refunded to the customer's card through Stripe.</p>
+ <div class="row"><label><small>Amount</small><input id="ra" type="number" step="0.01" min="0.01" max="${((o.total||0)-(o.refunded||0)).toFixed(2)}" value="${((o.total||0)-(o.refunded||0)).toFixed(2)}"></label><label><input type="checkbox" id="rn" checked style="width:auto"> Email the customer</label></div>
+ <button class="btn danger" id="ref" data-no="${esc(o.orderNo)}">Refund via Stripe</button></div>`:o.status==="cod_pending"||o.status==="cod_paid"?`<p class="muted">Cash-on-delivery orders are refunded outside Stripe.</p>`:""}
+ <p class="muted">Confirmation email: ${o.emailSent?"sent "+esc(new Date(o.emailSentAt).toLocaleString()):o.emailError?"failed ("+esc(o.emailError)+")":"not sent"}</p>
+ <p class="err" id="derr" role="alert"></p>
+ <div class="acts"><button class="btn pri" id="save" data-no="${esc(o.orderNo)}">Save changes</button>${o.status==="cod_pending"?`<button class="btn" id="cod" data-no="${esc(o.orderNo)}">Mark cash as received</button>`:""}${["paid","cod_pending","cod_paid","partially_refunded"].includes(o.status)?`<button class="btn" id="resend" data-no="${esc(o.orderNo)}">${o.emailSent?"Resend":"Send"} confirmation email</button>`:""}<button class="btn" data-close>Close</button></div>`;
+ $("#scrim").hidden=false}
+async function patch(no,body,msg){try{const u=await api("/orders/"+encodeURIComponent(no),{method:"PATCH",body:JSON.stringify(body)});orders=orders.map(o=>o.orderNo===no?{...o,...u}:o);stats();list();$("#scrim").hidden=true;toast(msg)}catch(e){$("#derr").textContent=e.message}}
+async function refund(no){const o=orders.find(x=>x.orderNo===no),amt=parseFloat($("#ra").value);if(!(amt>0)){$("#derr").textContent="Enter a refund amount.";return}
+ if(!confirm(`Refund ${money(amt,o&&o.currency)} to the customer for ${no}? This can't be undone.`))return;
+ try{const u=await api(`/orders/${encodeURIComponent(no)}/refund`,{method:"POST",body:JSON.stringify({amount:amt,notify:$("#rn").checked})});orders=orders.map(x=>x.orderNo===no?{...x,...u}:x);stats();list();$("#scrim").hidden=true;toast("Refund issued")}catch(e){$("#derr").textContent=e.message}}
+async function resend(no){$("#derr").textContent="";try{const u=await api(`/orders/${encodeURIComponent(no)}/resend-email`,{method:"POST",body:"{}"});orders=orders.map(x=>x.orderNo===no?{...x,...u}:x);open(no);toast("Email sent")}catch(e){$("#derr").textContent=e.message}}
+async function openRates(){try{const j=await api("/rates"),rows=[["EGP","Egyptian pound"],["SAR","Saudi riyal"],["AED","UAE dirham"]];
+ $("#dlg").innerHTML=`<h2>Exchange rates<button class="x" data-close aria-label="Close">×</button></h2><p class="muted">How many units of each currency equal 1 US dollar. Product prices are set in USD and converted with these rates. ${j.updatedAt?"Last saved "+esc(new Date(j.updatedAt).toLocaleString())+".":"These are the built-in starting rates, so check them before you sell."}</p>
+ <div class="row">${rows.map(([c,n])=>`<label><small>${n} (${c})</small><input id="rt-${c}" type="number" step="any" min="0" value="${esc(j.rates[c])}"></label>`).join("")}</div>
+ <p class="muted">The <strong>Sudanese pound is not part of this</strong>: its prices are fixed by you under "Sudanese pound prices". Saudi riyal and UAE dirham are pegged to the dollar and rarely change; the Egyptian pound moves, so keep it current.</p>
+ <p class="err" id="derr" role="alert"></p><div class="acts"><button class="btn pri" id="saveRates">Save rates</button><button class="btn" data-close>Close</button></div>`;$("#scrim").hidden=false}catch(e){toast(e.message)}}
+async function saveRates(){const rates={};for(const c of ["EGP","SAR","AED"])rates[c]=parseFloat($("#rt-"+c).value);try{await api("/rates",{method:"PUT",body:JSON.stringify({rates})});$("#scrim").hidden=true;toast("Rates saved")}catch(e){$("#derr").textContent=e.message}}
+async function openSdg(){try{const j=await api("/sdg");
+ $("#dlg").innerHTML=`<h2>Sudanese pound prices<button class="x" data-close aria-label="Close">×</button></h2><p class="muted">These are <strong>fixed prices you decide</strong>. They are never converted from dollars at an exchange rate, and they only change when you change them here. ${j.updatedAt?"Last saved "+esc(new Date(j.updatedAt).toLocaleString())+".":"These are only starting values, so set your own before you sell."}</p>
+ <div class="items">${j.products.map(p=>`<div><span>${esc(p.name)} <small class="muted">(${esc(money(p.usd,"USD"))} in dollars)</small></span><input id="sp-${p.id}" type="number" min="1" step="1" value="${esc(j.prices[p.id])}" style="width:150px" aria-label="${esc(p.name)} price in SDG"></div>`).join("")}</div>
+ <div class="row"><label><small>Standard shipping (SDG)</small><input id="sg-std" type="number" min="0" step="1" value="${esc(j.shipStd)}"></label><label><small>Express shipping (SDG)</small><input id="sg-exp" type="number" min="0" step="1" value="${esc(j.shipExp)}"></label></div>
+ <div class="row"><label><small>Free shipping from (SDG)</small><input id="sg-free" type="number" min="0" step="1" value="${esc(j.freeOver)}"></label></div>
+ <p class="muted"><strong>Card payments:</strong> Stripe can't charge Sudanese pounds, so a customer paying by card is charged in US dollars using the dollar price stored in the system. The Sudanese pound amount is never exchanged in real time. Cash on delivery uses the Sudanese pound prices above.</p>
+ <p class="err" id="derr" role="alert"></p><div class="acts"><button class="btn pri" id="saveSdg">Save prices</button><button class="btn" data-close>Close</button></div>`;$("#scrim").hidden=false}catch(e){toast(e.message)}}
+async function saveSdg(){const prices={};document.querySelectorAll("[id^=sp-]").forEach(i=>prices[i.id.slice(3)]=parseFloat(i.value));
+ try{await api("/sdg",{method:"PUT",body:JSON.stringify({prices,shipStd:parseFloat($("#sg-std").value),shipExp:parseFloat($("#sg-exp").value),freeOver:parseFloat($("#sg-free").value)})});$("#scrim").hidden=true;toast("Prices saved")}catch(e){$("#derr").textContent=e.message}}
+let CAT=null;
+const LANG3=["en","fr","ar"],LBL={en:"English",fr:"Français",ar:"العربية"};
+async function loadCat(){CAT=await api("/catalog");return CAT}
+const catLabel=(j,id)=>(j.categories.find(c=>c.id===id)||{names:{en:id}}).names.en;
+function catRow(c){return `<div class="crow" data-id="${esc(c.id||"")}">${LANG3.map(l=>`<input data-l="${l}" placeholder="${LBL[l]}" value="${esc(c.names?.[l]||"")}" ${l==="ar"?'dir="rtl"':""} aria-label="Category name in ${LBL[l]}">`).join("")}<button type="button" class="x" data-delcat aria-label="Remove category">×</button></div>`}
+async function openCats(){try{const j=await loadCat();
+ $("#dlg").innerHTML=`<h2>Categories<button class="x" data-close aria-label="Close">×</button></h2><p class="muted">These become the filter buttons in your store. Give each a name in English; French and Arabic use the English name if you leave them empty. A category can only be deleted when it has no products.</p><div id="catrows">${j.categories.map(catRow).join("")}</div><button class="btn" id="addcat" type="button">+ Add category</button><p class="err" id="derr" role="alert"></p><div class="acts"><button class="btn pri" id="saveCats">Save categories</button><button class="btn" data-close>Close</button></div>`;$("#scrim").hidden=false}catch(e){toast(e.message)}}
+async function saveCats(){const categories=[...document.querySelectorAll("#catrows .crow")].map(r=>({id:r.dataset.id||undefined,names:Object.fromEntries([...r.querySelectorAll("input")].map(i=>[i.dataset.l,i.value]))})).filter(c=>c.id||c.names.en.trim());
+ try{await api("/categories",{method:"PUT",body:JSON.stringify({categories})});$("#scrim").hidden=true;toast("Categories saved")}catch(e){$("#derr").textContent=e.message}}
+function prodList(j){return `<h2>Products<button class="x" data-close aria-label="Close">×</button></h2><p class="muted">${j.products.length} products. Customers only see the ones marked visible.</p>
+ <div class="tw"><table><thead><tr><th>Name</th><th>Seller</th><th>Category</th><th>USD</th><th>SDG</th><th>Stock</th><th></th></tr></thead><tbody>${j.products.map(p=>`<tr><td>${esc(p.name.en)}${p.hidden?' <span class="b">Hidden</span>':""}${p.status==="pending"?' <span class="b warn">Pending approval</span>':""}</td><td>${esc(p.merchantId?merName(p.merchantId):"Store")}</td><td>${esc(catLabel(j,p.cat))}</td><td>${money(p.usd,"USD")}</td><td>${money(p.sdg,"SDG")}</td><td>${stockCell(p)}</td><td>${p.status==="pending"?`<button class="btn pri" data-approve="${p.id}">Approve</button> `:""}<button class="btn" data-editp="${p.id}">Edit</button> <button class="btn danger" data-delp="${p.id}">Delete</button></td></tr>`).join("")}</tbody></table></div>
+ <p class="err" id="derr" role="alert"></p><div class="acts" style="margin-top:12px"><button class="btn pri" id="addp">+ Add product</button><button class="btn" data-close>Close</button></div>`}
+function prodForm(j,p){p=p||{};FIMGS=[...(p.images||(p.img?[p.img]:[]))];FSTOCK={...(p.stock||{})};const nm=p.name||{},ds=p.desc||{},sp=p.spec||{},rtl=l=>l==="ar"?'dir="rtl"':"";
+ return `<h2>${p.id?"Edit product":"Add product"}<button class="x" data-close aria-label="Close">×</button></h2>
+ <div class="pgrid">${LANG3.map(l=>`<label><small>Name (${LBL[l]})${l==="en"?" *":""}</small><input id="pn-${l}" value="${esc(nm[l]||"")}" ${rtl(l)}></label>`).join("")}</div>
+ <div class="pgrid">${LANG3.map(l=>`<label><small>Description (${LBL[l]})</small><textarea id="pd-${l}" rows="3" ${rtl(l)}>${esc(ds[l]||"")}</textarea></label>`).join("")}</div>
+ <div class="pgrid">${LANG3.map(l=>`<label><small>Short detail (${LBL[l]}), e.g. size</small><input id="ps-${l}" value="${esc(sp[l]||"")}" ${rtl(l)}></label>`).join("")}</div>
+ <div class="pgrid"><label><small>Category *</small><select id="pc">${j.categories.map(c=>`<option value="${esc(c.id)}" ${c.id===p.cat?"selected":""}>${esc(c.names.en)}</option>`).join("")}</select></label>
+ <label><small>Fashion group (Fashion only)</small><select id="pg"><option value="">None</option>${["Men","Women","Kids"].map(g=>`<option ${g===p.g?"selected":""}>${g}</option>`).join("")}</select></label>
+ <label style="display:none"><small>Picture style</small><select id="pt">${j.shapes.map(s=>`<option value="${s}" ${s===(p.type||"box")?"selected":""}>${s[0].toUpperCase()+s.slice(1)}</option>`).join("")}</select></label></div>
+ <div class="pgrid"><label><small>Price in US dollars *</small><input id="pu" type="number" step="0.01" min="0.01" value="${esc(p.usd??"")}"></label><label><small>Fixed price in Sudanese pounds *</small><input id="pz" type="number" step="1" min="1" value="${esc(p.sdg??"")}"></label><label style="display:none"><small>Colour of the drawing</small><input id="pcol" type="color" value="${esc(p.col||"#6A2FE0")}"></label></div>
+ <div class="photos"><small>Photos (up to 5; the first one is the cover)</small><div id="pimgs" class="thumbs"></div>
+ <div class="pgrid"><label><small>Upload photos</small><input type="file" id="pfile" accept="image/jpeg,image/png,image/webp" multiple></label><label><small>Or add a photo address (https://)</small><input id="purl" dir="ltr" placeholder="https://..."></label><label><small>&nbsp;</small><button class="btn" type="button" id="addurl">Add address</button></label></div></div>
+ <div><h3 style="font-size:1.2rem;margin:14px 0 4px">Options (optional)</h3><p class="muted">For things like size or color. Customers must pick one value from each option before they can add the product to the cart. Up to 3 options. French and Arabic values need the same number of items as the English ones, or leave them empty to reuse the English ones.</p><div id="opts">${(p.options||[]).map(optRow).join("")}</div><button class="btn" type="button" id="addopt">+ Add option</button></div>
+ <div class="ogrp"><label style="display:block"><input type="checkbox" id="ptrack" ${p.tracked?"checked":""} style="width:auto"> <strong>Count stock for this product</strong></label><p class="muted">When on, customers can't order more than you have, stock is held while a card payment is in progress, and every order reduces it. Stock goes back if a payment times out or fails, or if you cancel the order. Leave it off for items you never run out of.</p><div id="stocktbl"></div><button class="btn" type="button" id="stockrefresh">Update the list from the options above</button></div>
+ <label style="display:block;margin-top:12px"><input type="checkbox" id="pvis" ${p.hidden?"":"checked"} style="width:auto"> Visible in the store</label>
+ <p class="err" id="derr" role="alert"></p><div class="acts"><button class="btn pri" id="saveP" ${p.id?`data-id="${p.id}"`:""}>Save product</button><button class="btn" id="backP" type="button">Back to list</button></div>`}
+async function openProds(){try{const j=await loadCat();$("#dlg").innerHTML=prodList(j);$("#scrim").hidden=false}catch(e){toast(e.message)}}
+async function saveProduct(id){const v=k=>$("#"+k).value,l3=p=>Object.fromEntries(LANG3.map(l=>[l,v(p+"-"+l)]));
+ const body={name:l3("pn"),desc:l3("pd"),spec:l3("ps"),cat:v("pc"),g:v("pg")||undefined,type:v("pt"),usd:parseFloat(v("pu")),sdg:parseFloat(v("pz")),col:v("pcol"),images:FIMGS,options:readOpts(),tracked:$("#ptrack").checked,stock:Object.fromEntries([...document.querySelectorAll("#stocktbl [data-sk]")].map(i=>[i.dataset.sk,i.value])),hidden:!$("#pvis").checked};
+ try{await api(id?"/products/"+id:"/products",{method:id?"PUT":"POST",body:JSON.stringify(body)});await loadCat();$("#dlg").innerHTML=prodList(CAT);toast("Product saved")}catch(e){$("#derr").textContent=e.message}}
+let MER=[],CURM=null;
+const providerLabel=o=>(o.payVia==="applepay"?"Apple Pay (via Stripe)":null)||({stripe:"Visa / Mastercard (Stripe)",paypal:"PayPal",moyasar:"mada / card (Moyasar)",stcpay:"STC Pay (Moyasar)"}[o.provider]||(o.paymentIntent?"Visa / Mastercard (Stripe)":(["cod_pending","cod_paid"].includes(o.status)?"Cash on delivery":"")));
+const merName=id=>(MER.find(m=>m.id===id)||{}).storeName||"Merchant";
+const balText=b=>{const e=Object.entries(b||{}).filter(([,x])=>x.balance);return e.length?e.map(([c,x])=>money(x.balance,c)).join(" · "):"–"};
+function merList(){return `<h2>Merchants<button class="x" data-close aria-label="Close">×</button></h2><p class="muted">Each merchant has their own login for the merchant panel (${esc(location.origin)}/merchant), adds their own products and is paid by you from the sales of their items, minus your commission.</p>
+ <div class="tw"><table><thead><tr><th>Store</th><th>Email</th><th>Commission</th><th>Status</th><th>You owe</th><th>Products</th><th></th></tr></thead><tbody>${MER.map(m=>`<tr><td>${esc(m.storeName)}</td><td>${esc(m.email)}</td><td>${esc(m.commissionPct)}%</td><td><span class="b ${m.status==="active"?"ok":"bad"}">${m.status==="active"?"Active":"Suspended"}</span></td><td>${esc(balText(m.balances))}</td><td>${m.products}${m.pending?` <span class="b warn">${m.pending} pending</span>`:""}</td><td><button class="btn" data-mng="${esc(m.id)}">Manage</button></td></tr>`).join("")}</tbody></table>${MER.length?"":'<div class="empty">No merchants yet.</div>'}</div>
+ <p class="err" id="derr" role="alert"></p><div class="acts" style="margin-top:12px"><button class="btn pri" id="addm">+ Add merchant</button><button class="btn" data-close>Close</button></div>`}
+async function openMerchants(){try{MER=await api("/merchants");$("#dlg").innerHTML=merList();$("#scrim").hidden=false}catch(e){toast(e.message)}}
+function newMerchantForm(){return `<h2>Add merchant<button class="x" data-close aria-label="Close">×</button></h2><p class="muted">You'll get a temporary password to give to the merchant. They must choose their own at first sign-in.</p>
+ <div class="pgrid"><label><small>Store name *</small><input id="nm" maxlength="60"></label><label><small>Email (their login) *</small><input id="ne" type="email" dir="ltr"></label><label><small>Your commission % (leave empty for the default)</small><input id="nc" type="number" step="0.01" min="0" max="60"></label></div>
+ <p class="err" id="derr" role="alert"></p><div class="acts"><button class="btn pri" id="createm">Create merchant</button><button class="btn" id="mback">Back to list</button></div>`}
+const tempBox=(title,pw)=>`<h2>${esc(title)}<button class="x" data-close aria-label="Close">×</button></h2><div class="note" style="background:var(--tile);padding:12px;border-radius:6px;border:1px solid var(--line)"><p>Give this temporary password to the merchant. <strong>It is shown only once</strong> and they must replace it when they first sign in at ${esc(location.origin)}/merchant.</p><p style="font-size:1.4rem;font-family:monospace;user-select:all" dir="ltr">${esc(pw)}</p></div><div class="acts" style="margin-top:12px"><button class="btn pri" id="mback">Back to list</button></div>`;
+async function manageMerchant(id){const m=MER.find(x=>x.id===id);if(!m)return;CURM=id;const led=await api(`/merchants/${encodeURIComponent(id)}/ledger`),cs=Object.entries(led.balances);
+ $("#dlg").innerHTML=`<h2>${esc(m.storeName)}<button class="x" data-close aria-label="Close">×</button></h2><p class="muted">${esc(m.email)} · joined ${esc(new Date(m.createdAt).toLocaleDateString())}${m.mustChangePw?" · hasn't chosen a password yet":""}</p>
+ <div class="pgrid"><label><small>Store name</small><input id="mn" value="${esc(m.storeName)}" maxlength="60"></label><label><small>Your commission %</small><input id="mc" type="number" step="0.01" min="0" max="60" value="${esc(m.commissionPct)}"></label><label><small>Status</small><select id="ms"><option value="active" ${m.status==="active"?"selected":""}>Active</option><option value="suspended" ${m.status==="suspended"?"selected":""}>Suspended (hides their products, blocks login)</option></select></label></div>
+ <p class="muted">A new commission only applies to future sales.</p>
+ <div class="acts"><button class="btn pri" id="msave">Save changes</button><button class="btn" id="mreset">Reset password</button><button class="btn" id="mbank">Show bank details</button><button class="btn" id="mback">Back to list</button></div><div id="bankbox"></div>
+ <h3 style="font-size:1.2rem;margin:16px 0 4px">What you owe</h3><div class="tw"><table><thead><tr><th>Currency</th><th>Sales</th><th>Your commission</th><th>Refunds</th><th>Already paid</th><th>You owe</th></tr></thead><tbody>${cs.map(([c,b])=>`<tr><td>${esc(c)}</td><td>${money(b.sales,c)}</td><td>${money(b.commission,c)}</td><td>${money(b.refunds,c)}</td><td>${money(b.payouts,c)}</td><td><strong>${money(b.balance,c)}</strong></td></tr>`).join("")}</tbody></table>${cs.length?"":'<div class="empty">No sales yet.</div>'}</div>
+ ${cs.some(([,b])=>b.balance>0)?`<div class="ogrp"><strong>Record a payout</strong><p class="muted">After you send the money to the merchant's bank, record it here so their balance goes down.</p><div class="pgrid"><label><small>Currency</small><select id="pcur">${cs.filter(([,b])=>b.balance>0).map(([c,b])=>`<option value="${esc(c)}">${esc(c)} (owed ${esc(b.balance)})</option>`).join("")}</select></label><label><small>Amount paid</small><input id="pamt" type="number" step="0.01" min="0.01"></label><label><small>Bank transfer reference</small><input id="pref" maxlength="80"></label></div><label><small>Note (optional)</small><input id="pnote" maxlength="200"></label><div class="acts" style="margin-top:8px"><button class="btn pri" id="mpay">Record payout</button></div></div>`:""}
+ <h3 style="font-size:1.2rem;margin:16px 0 4px">History</h3><div class="tw"><table><thead><tr><th>Date</th><th>What</th><th>Order or reference</th><th>Amount</th></tr></thead><tbody>${led.entries.slice(0,40).map(e=>`<tr><td>${esc(new Date(e.at).toLocaleString())}</td><td>${esc({sale:"Sale",refund:"Refund",payout:"Payout"}[e.type]||e.type)}</td><td>${esc(e.orderNo||e.reference||"")}</td><td>${money(e.net,e.currency)}</td></tr>`).join("")}</tbody></table></div><p class="err" id="derr" role="alert"></p>`}
+async function merClick(e){const t=e.target.closest("button");if(!t)return;const err=m=>{const d=$("#derr");if(d)d.textContent=m};
+ try{
+ if(t.id==="addm"){$("#dlg").innerHTML=newMerchantForm();return}
+ if(t.id==="mback"){MER=await api("/merchants");$("#dlg").innerHTML=merList();return}
+ if(t.dataset.mng){await manageMerchant(t.dataset.mng);return}
+ if(t.id==="createm"){const r=await api("/merchants",{method:"POST",body:JSON.stringify({storeName:$("#nm").value,email:$("#ne").value,commissionPct:$("#nc").value})});$("#dlg").innerHTML=tempBox("Merchant created",r.tempPassword);return}
+ if(t.id==="msave"){await api("/merchants/"+encodeURIComponent(CURM),{method:"PUT",body:JSON.stringify({storeName:$("#mn").value,commissionPct:$("#mc").value,status:$("#ms").value})});MER=await api("/merchants");toast("Saved");await manageMerchant(CURM);return}
+ if(t.id==="mreset"){if(!confirm("Reset this merchant's password? They will be signed out of nothing but must use the new temporary password."))return;const r=await api(`/merchants/${encodeURIComponent(CURM)}/reset-password`,{method:"POST",body:"{}"});$("#dlg").innerHTML=tempBox("Password reset",r.tempPassword);return}
+ if(t.id==="mbank"){const b=await api(`/merchants/${encodeURIComponent(CURM)}/bank`);$("#bankbox").innerHTML=`<div class="ogrp" dir="ltr"><strong>Bank details</strong> <span class="muted">(each time you open this is recorded in the server log)</span><br>Holder: ${esc(b.holder)}<br>Bank: ${esc(b.bank)} (${esc(b.country)})<br>Account / IBAN: <span style="user-select:all;font-family:monospace">${esc(b.account)}</span><br>SWIFT/BIC: ${esc(b.swift||"–")}${b.notes?"<br>Notes: "+esc(b.notes):""}</div>`;return}
+ if(t.id==="mpay"){const r=await api(`/merchants/${encodeURIComponent(CURM)}/payouts`,{method:"POST",body:JSON.stringify({currency:$("#pcur").value,amount:parseFloat($("#pamt").value),reference:$("#pref").value,note:$("#pnote").value})});MER=await api("/merchants");toast("Payout recorded");await manageMerchant(CURM);return}
+ if(t.dataset.approve){await api(`/products/${encodeURIComponent(t.dataset.approve)}/approve`,{method:"POST",body:JSON.stringify({approved:true})});await loadCat();$("#dlg").innerHTML=prodList(CAT);toast("Product approved");return}
+ }catch(x){err(x.message)}}
+$("#scrim").addEventListener("click",merClick);
+let FIMGS=[],FSTOCK={};
+function combos(opts){const lists=opts.map(g=>(g.values.en||"").split(/[,،\n]/).map(s=>s.trim()).filter(Boolean));if(lists.some(l=>!l.length))return[];let out=[{k:[],l:[]}];lists.forEach((vals,gi)=>{out=out.flatMap(c=>vals.map((v,vi)=>({k:[...c.k,vi],l:[...c.l,`${opts[gi].name.en||"Option"}: ${v}`]})))});return out.map(c=>({key:c.k.join("."),label:c.l.join(" · ")}))}
+function renderStock(){const box=$("#stocktbl");if(!box)return;document.querySelectorAll("#stocktbl [data-sk]").forEach(i=>FSTOCK[i.dataset.sk]=i.value);
+ if(!$("#ptrack").checked){box.innerHTML="";return}const cs=combos(readOpts());
+ box.innerHTML=cs.length>100?'<p class="err">Too many option combinations to count stock for (the limit is 100).</p>':`<div class="items">${cs.map(c=>`<div><span>${esc(c.label||"In stock")}</span><input type="number" min="0" step="1" data-sk="${esc(c.key)}" value="${esc(FSTOCK[c.key]??0)}" style="width:110px" aria-label="Stock: ${esc(c.label||"this product")}"></div>`).join("")}</div>`}
+const stockCell=p=>{if(!p.tracked)return"–";const v=Object.values(p.stock||{});return v.reduce((x,y)=>x+y,0)+(v.some(n=>n<=5)?' <span class="b warn">Low</span>':"")};
+const THUMB=(u,i)=>`<div class="th2"><img src="${esc(u)}" alt="">${i===0?'<span class="b ok">Cover</span>':`<button class="btn" type="button" data-mk="${i}">Make cover</button>`}<button class="btn danger" type="button" data-rm="${i}">Remove</button></div>`;
+function renderThumbs(){const b=$("#pimgs");if(b)b.innerHTML=FIMGS.map(THUMB).join("")||'<span class="muted">No photos yet. Until you add one, the store shows a “No image available” placeholder.</span>'}
+async function shrink(file){const bmp=await createImageBitmap(file),k=Math.min(1,1400/Math.max(bmp.width,bmp.height)),c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);return new Promise((r,j)=>c.toBlob(b=>b?r(b):j(new Error("Could not read that photo.")),"image/jpeg",.86))}
+async function uploadFiles(files){const err=$("#derr");err.textContent="";for(const f of files){if(FIMGS.length>=5){err.textContent="You can add up to 5 photos.";break}
+ try{const blob=await shrink(f),r=await fetch("/api/admin/upload",{method:"POST",credentials:"same-origin",headers:{"Content-Type":blob.type},body:blob}),j=await r.json().catch(()=>({}));if(r.status===401){showLogin();return}if(!r.ok)throw new Error(j.error||"Upload failed.");FIMGS.push(j.url);renderThumbs()}catch(e){err.textContent=e.message}}}
+function optRow(g){g=g||{};const n=g.name||{},v=g.values||[],j=l=>v.map(x=>x[l]).join(", "),aj=f=>v.some(x=>x[f])?v.map(x=>x[f]||0).join(", "):"";return `<div class="ogrp"><div class="pgrid">${LANG3.map(l=>`<label><small>Option name (${LBL[l]}), e.g. Size</small><input data-on="${l}" value="${esc(n[l]||"")}" ${l==="ar"?'dir="rtl"':""}></label>`).join("")}</div><div class="pgrid">${LANG3.map(l=>`<label><small>Values (${LBL[l]}), separated by commas</small><input data-ov="${l}" value="${esc(j(l))}" ${l==="ar"?'dir="rtl"':""}></label>`).join("")}</div><div class="pgrid"><label><small>Price change in US dollars per value (optional), e.g. 0, 0, 5</small><input data-oa="usd" value="${esc(aj("usd"))}" dir="ltr"></label><label><small>Price change in Sudanese pounds per value (optional)</small><input data-oa="sdg" value="${esc(aj("sdg"))}" dir="ltr"></label></div><button type="button" class="btn danger" data-rmopt>Remove this option</button></div>`}
+function readOpts(){return [...document.querySelectorAll("#opts .ogrp")].map(r=>({name:Object.fromEntries([...r.querySelectorAll("[data-on]")].map(i=>[i.dataset.on,i.value])),values:Object.fromEntries([...r.querySelectorAll("[data-ov]")].map(i=>[i.dataset.ov,i.value])),usd:(r.querySelector("[data-oa=usd]")||{}).value,sdg:(r.querySelector("[data-oa=sdg]")||{}).value})).filter(g=>g.name.en.trim()||g.values.en.trim())}
+$("#scrim").addEventListener("change",e=>{if(e.target.id==="ptrack")renderStock();if(e.target.id==="pfile"){uploadFiles([...e.target.files]);e.target.value=""}});
+$("#scrim").addEventListener("click",async e=>{const t=e.target.closest("button");if(!t||!CAT)return;
+ if(t.id==="addcat"){$("#catrows").insertAdjacentHTML("beforeend",catRow({}));return}
+ if("delcat" in t.dataset){t.closest(".crow").remove();return}
+ if(t.id==="saveCats")return saveCats();
+ if(t.id==="stockrefresh"){renderStock();return}
+ if(t.dataset.mk){const i=+t.dataset.mk;FIMGS.unshift(...FIMGS.splice(i,1));renderThumbs();renderStock();return}
+ if(t.dataset.rm){FIMGS.splice(+t.dataset.rm,1);renderThumbs();renderStock();return}
+ if(t.id==="addurl"){const u=$("#purl").value.trim();if(u){if(FIMGS.length>=5){$("#derr").textContent="You can add up to 5 photos.";return}FIMGS.push(u);$("#purl").value="";renderThumbs()}return}
+ if(t.id==="addopt"){if(document.querySelectorAll("#opts .ogrp").length>=3){$("#derr").textContent="Up to 3 options.";return}$("#opts").insertAdjacentHTML("beforeend",optRow());return}
+ if("rmopt" in t.dataset){t.closest(".ogrp").remove();return}
+ if(t.id==="addp"){$("#dlg").innerHTML=prodForm(CAT);renderThumbs();renderStock();return}
+ if(t.dataset.editp){$("#dlg").innerHTML=prodForm(CAT,CAT.products.find(x=>x.id==t.dataset.editp));renderThumbs();renderStock();return}
+ if(t.id==="backP"){$("#dlg").innerHTML=prodList(CAT);return}
+ if(t.id==="saveP")return saveProduct(t.dataset.id);
+ if(t.dataset.delp){const p=CAT.products.find(x=>x.id==t.dataset.delp);if(!confirm(`Delete "${p.name.en}" from the store? Past orders are not affected.`))return;
+  try{await api("/products/"+p.id,{method:"DELETE"});await loadCat();$("#dlg").innerHTML=prodList(CAT);toast("Product deleted")}catch(x){$("#derr").textContent=x.message}}});
+
+// ---- Carousel: the slides at the top of the store
+let SL=[],SLSECS=5.5,SLCAT=null;
+const slv=(s,f,l)=>esc(((s[f]||{})[l])||"");
+function slRow(s,i,n){const lk=s.link||{type:"all"},rtl=l=>l==="ar"?' dir="rtl"':"";
+ const cols=LANG3.map(l=>`<div class="slcol"><small class="muted">${LBL[l]}</small><input data-f="kicker" data-l="${l}" placeholder="Small label (optional)" maxlength="40" value="${slv(s,"kicker",l)}"${rtl(l)}><input data-f="title" data-l="${l}" placeholder="Headline" maxlength="80" value="${slv(s,"title",l)}"${rtl(l)}><textarea data-f="text" data-l="${l}" rows="3" placeholder="Description" maxlength="220"${rtl(l)}>${slv(s,"text",l)}</textarea><input data-f="cta" data-l="${l}" placeholder="Button text (default: Shop now)" maxlength="30" value="${slv(s,"cta",l)}"${rtl(l)}></div>`).join("");
+ const cats=SLCAT.categories.map(c=>`<option value="${esc(c.id)}"${lk.value===c.id?" selected":""}>${esc(c.names.en)}</option>`).join(""),prods=SLCAT.products.filter(p=>!p.hidden&&p.status!=="pending").map(p=>`<option value="${p.id}"${String(lk.value)===String(p.id)?" selected":""}>${esc(p.name.en)}</option>`).join("");
+ return `<div class="slrow" data-i="${i}"><div class="slhead"><strong>Slide ${i+1}</strong><label><input type="checkbox" data-f="on"${s.on?" checked":""}> Show in store</label><span class="grow"></span><button class="btn" type="button" data-sl="up"${i===0?" disabled":""} aria-label="Move up">↑</button><button class="btn" type="button" data-sl="down"${i===n-1?" disabled":""} aria-label="Move down">↓</button><button class="btn danger" type="button" data-sl="del">Delete</button></div>
+ <div class="slbody"><div class="slimg">${s.img?`<img src="${esc(s.img)}" alt="">`:'<span class="none">No photo: the store shows a colourful background</span>'}<label class="btn">${s.img?"Replace photo":"Upload photo"}<input type="file" accept="image/jpeg,image/png,image/webp" data-slfile hidden></label>${s.img?'<button class="btn" type="button" data-sl="rmimg">Remove photo</button>':""}</div><div class="slgrid">${cols}</div></div>
+ <div class="sllink"><span>Button goes to</span><select data-f="ltype" aria-label="Where the button goes"><option value="all"${lk.type==="all"?" selected":""}>All products</option><option value="category"${lk.type==="category"?" selected":""}>A category</option><option value="product"${lk.type==="product"?" selected":""}>One product</option></select><select data-f="lcat" aria-label="Category"${lk.type==="category"?"":" hidden"}>${cats}</select><select data-f="lprod" aria-label="Product"${lk.type==="product"?"":" hidden"}>${prods}</select></div></div>`}
+function renderSL(){$("#slrows").innerHTML=SL.map((s,i)=>slRow(s,i,SL.length)).join("")||'<p class="muted">No slides. The carousel is hidden in your store until you add one.</p>'}
+function syncSL(){document.querySelectorAll("#slrows .slrow").forEach(r=>{const s=SL[+r.dataset.i];s.on=r.querySelector("[data-f=on]").checked;for(const f of ["kicker","title","text","cta"]){s[f]={};r.querySelectorAll(`[data-f=${f}]`).forEach(x=>{s[f][x.dataset.l]=x.value})}
+ const ty=r.querySelector("[data-f=ltype]").value;s.link=ty==="category"?{type:ty,value:r.querySelector("[data-f=lcat]").value}:ty==="product"?{type:ty,value:Number(r.querySelector("[data-f=lprod]").value)}:{type:"all"}});const sec=$("#slsecs");if(sec)SLSECS=Number(sec.value)}
+async function openSlides(){try{const[j,c]=await Promise.all([api("/slides"),loadCat()]);SL=JSON.parse(JSON.stringify(j.slides));SLSECS=j.secs;SLCAT=c;
+ $("#dlg").innerHTML=`<h2>Carousel<button class="x" data-close aria-label="Close">×</button></h2><p class="muted">The slides at the top of your store, in this order. Each has an optional photo (about 1600 × 800 pixels works best), text in three languages (French and Arabic use the English text when left empty) and a button that opens all products, one category or one product. With no active slides the carousel is hidden.</p><div id="slrows"></div><div class="acts"><button class="btn" id="sl-add" type="button">+ Add slide</button><label>Seconds per slide <input id="slsecs" type="number" min="3" max="15" step="0.5" value="${SLSECS}" style="width:80px"></label></div><p class="err" id="derr" role="alert"></p><div class="acts"><button class="btn pri" id="sl-save" type="button">Save carousel</button><button class="btn" data-close>Close</button></div>`;renderSL();$("#scrim").hidden=false}catch(e){toast(e.message)}}
+async function slideClick(e){const t=e.target.closest("button");if(!t||!$("#slrows"))return;const err=m=>{const d=$("#derr");if(d)d.textContent=m};err("");
+ try{if(t.id==="sl-add"){syncSL();if(SL.length>=8){err("You can have up to 8 slides.");return}SL.push({id:"",on:true,kicker:{},title:{en:""},text:{},cta:{},link:{type:"all"},img:""});renderSL();return}
+ if(t.id==="sl-save"){syncSL();await api("/slides",{method:"PUT",body:JSON.stringify({secs:SLSECS,slides:SL})});$("#scrim").hidden=true;toast("Carousel saved");return}
+ const a=t.dataset.sl;if(!a)return;const row=t.closest(".slrow"),i=+row.dataset.i;syncSL();
+ if(a==="up"&&i>0)[SL[i-1],SL[i]]=[SL[i],SL[i-1]];if(a==="down"&&i<SL.length-1)[SL[i+1],SL[i]]=[SL[i],SL[i+1]];if(a==="rmimg")SL[i].img="";if(a==="del"){if(!confirm("Delete this slide?"))return;SL.splice(i,1)}renderSL()}catch(x){err(x.message)}}
+async function slideChange(e){const el=e.target;if(!$("#slrows")||!el.closest)return;
+ if(el.dataset&&el.dataset.f==="ltype"){syncSL();renderSL();return}
+ if(el.dataset&&"slfile" in el.dataset){const i=+el.closest(".slrow").dataset.i,f=el.files[0];if(!f)return;syncSL();const d=$("#derr");d.textContent="";try{const blob=await shrink(f),r=await fetch("/api/admin/upload",{method:"POST",credentials:"same-origin",headers:{"Content-Type":blob.type},body:blob}),j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"The photo could not be uploaded.");SL[i].img=j.url;renderSL()}catch(x){d.textContent=x.message}}}
+$("#scrim").addEventListener("click",slideClick);$("#scrim").addEventListener("change",slideChange);
+
+
+
+$("#lf").onsubmit=async e=>{e.preventDefault();$("#lerr").textContent="";const b=$("#lbtn");b.disabled=true;b.textContent="Signing in…";try{await api("/login",{method:"POST",body:JSON.stringify({password:$("#pw").value})});$("#pw").value="";await load();timer=setInterval(()=>load().catch(()=>{}),30000)}catch(x){$("#lerr").textContent=x.message;$("#pw").focus&&$("#pw").focus()}b.disabled=false;b.textContent="Sign in"};
+$("#pwtoggle").onclick=()=>{const p=$("#pw"),show=p.type==="password";p.type=show?"text":"password";const t=$("#pwtoggle");t.setAttribute("aria-pressed",show);t.setAttribute("aria-label",show?"Hide password":"Show password")};
+$("#out").onclick=async()=>{await api("/logout",{method:"POST"}).catch(()=>{});showLogin()};
+// ---- sidebar tabs: every former pop-up is now a page inside the admin
+const TABS={dashboard:["Dashboard"],orders:["Orders"],products:["Products",()=>openProds()],categories:["Categories",()=>openCats()],carousel:["Carousel",()=>openSlides()],merchants:["Merchants",()=>openMerchants()],sdg:["Sudanese pound prices",()=>openSdg()],rates:["Exchange rates",()=>openRates()]};
+const TOPTITLES=Object.values(TABS).map(t=>t[0]);let activeTab="dashboard";
+function closeSide(){const sd=$("#side");if(sd.classList)sd.classList.remove("open");$("#shade").hidden=true;$("#burger").setAttribute("aria-expanded","false")}
+function syncShell(){const open=!$("#scrim").hidden;$("#ordersView").hidden=open||activeTab!=="orders";$("#dashView").hidden=open||activeTab!=="dashboard";document.querySelectorAll(".sitem[data-tab]").forEach(b=>{if(b.dataset.tab===activeTab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});$("#ttl").textContent=TABS[activeTab][0]}
+function goTab(name){if(!TABS[name])name="dashboard";activeTab=name;closeSide();
+ if(name==="orders"||name==="dashboard"){$("#scrim").hidden=true;syncShell();if(name==="dashboard")loadDash();return Promise.resolve()}
+ syncShell();return Promise.resolve(TABS[name][1]()).catch(()=>{}).then(()=>{if($("#scrim").hidden)activeTab="dashboard";syncShell()})} // if the page could not open, fall back to Orders
+function decorateDlg(){const d=$("#dlg"),h=d.querySelector&&d.querySelector("h2");if(!h||(d.firstElementChild&&d.firstElementChild.id==="backlnk"))return;const title=(h.firstChild&&h.firstChild.textContent||h.textContent||"").trim();
+ h.classList.toggle("tophd",TOPTITLES.includes(title)); // the top bar already shows a tab's title
+ if(!TOPTITLES.includes(title)){const b=document.createElement("button");b.type="button";b.id="backlnk";b.className="backlnk";b.textContent="← Back to "+(activeTab==="orders"?"orders":TABS[activeTab][0].toLowerCase());d.insertBefore(b,d.firstChild)}}
+function shellClick(e){const t=e.target.closest&&e.target.closest("[data-tab],#backlnk,#burger,#shade");if(!t)return;
+ if(t.id==="burger"){const sd=$("#side"),on=!sd.classList.contains("open");sd.classList.toggle("open",on);$("#shade").hidden=!on;t.setAttribute("aria-expanded",on);return}
+ if(t.id==="shade"){closeSide();return}if(t.id==="backlnk"){goTab(activeTab);return}goTab(t.dataset.tab)}
+document.addEventListener("click",shellClick);
+function onScrimChange(){if($("#scrim").hidden&&activeTab!=="orders"&&activeTab!=="dashboard")goTab(activeTab);else syncShell()} // saving or closing a panel keeps you on the same tab, refreshed
+if(typeof MutationObserver!=="undefined"){
+ new MutationObserver(onScrimChange).observe($("#scrim"),{attributes:true,attributeFilter:["hidden"]});
+ new MutationObserver(decorateDlg).observe($("#dlg"),{childList:true})}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSide()});
+// ---- dashboard
+const DASH={days:30,cur:null,data:null};
+async function loadDash(quiet){const el=$("#dashView");if(!quiet||!DASH.data)el.innerHTML='<p class="muted">Loading the dashboard…</p>';
+ try{const d=await api("/dashboard?days="+DASH.days);DASH.data=d;if(!d.currencies.includes(DASH.cur))DASH.cur=d.currencies[0];drawDash()}catch(e){el.innerHTML=`<div class="dcard w12"><h3>Dashboard</h3><p class="err">${esc(e.message)}</p></div>`}}
+function drawDash(){if(DASH.data)$("#dashView").innerHTML=Dash.render(DASH.data,{cur:DASH.cur})}
+function dashClick(e){const t=e.target&&e.target.closest?e.target.closest("[data-days],[data-cur],[data-go],tr[data-o]"):null;if(!t)return;const d=t.dataset;
+ if(d.days){DASH.days=+d.days;loadDash()}else if(d.cur){DASH.cur=d.cur;drawDash()}
+ else if(d.go){goTab(d.go).then(()=>{if(d.go==="orders"){$("#f").value=d.f||"all";list()}})}
+ else if(d.o)open(d.o)}
+$("#dashView").onclick=dashClick;
+$("#rf").onclick=()=>load().then(()=>toast("Updated")).catch(e=>toast(e.message));
+$("#q").oninput=list;$("#f").onchange=list;
+$("#rows").onclick=e=>{const r=e.target.closest("tr");if(r)open(r.dataset.o)};
+$("#rows").onkeydown=e=>{if(e.key==="Enter"){const r=e.target.closest("tr");if(r)open(r.dataset.o)}};
+$("#scrim").onclick=e=>{const t=e.target;if(t.id==="scrim"||t.closest("[data-close]"))$("#scrim").hidden=true;
+ if(t.id==="save")patch(t.dataset.no,{fulfillment:$("#fs").value,tracking:$("#tr").value},"Order saved");
+ if(t.id==="saveRates")saveRates();if(t.id==="saveSdg")saveSdg();if(t.id==="ref")refund(t.dataset.no);if(t.id==="resend")resend(t.dataset.no);
+ if(t.id==="cod")patch(t.dataset.no,{markPaid:true},"Marked as paid")};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#scrim").hidden=true});
+load().then(()=>{timer=setInterval(()=>load().catch(()=>{}),30000)}).catch(()=>showLogin());
+</script>
+</body>
+</html>

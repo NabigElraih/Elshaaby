@@ -1,0 +1,33 @@
+/* Ocean Pop: Fresh, crisp and modern. Cobalt, aqua and lime on cool white. */
+/* google-fonts: Manrope:wght@400;500;700;800 */
+:root{
+  --bg:#F3F8FF;
+  --bg2:#DCEBFF;
+  --surface:#FFFFFF;
+  --ink:#0E1A3A;
+  --muted:#52628A;
+  --line:#D3E2F7;
+  --accent:#2349E0;
+  --accent-ink:#FFFFFF;
+  --gold:#7FA2FF;
+  --gold2:#00C2C7;
+  --brand:#2349E0;
+  --brand-ink:#FFFFFF;
+  --brand-text:#1D3FD0;
+  --tile:#E8F1FF;
+  --blush:#00C2C7;
+  --burgundy:#C0392B;
+  --cta1:#2349E0;
+  --cta2:#007A80;
+  --cta-ink:#FFFFFF;
+  --c1:rgba(255,255,255,.82);
+  --c2:rgba(190,220,255,.45);
+  --c3:rgba(170,245,236,.40);
+  --stroke:rgba(255,255,255,.95);
+  --shadow:0 24px 44px -24px rgba(35,73,224,.5);
+  --a1:#2F5BFF;
+  --a2:#00C2C7;
+  --a3:#B6F03F;
+  --fh:"Manrope",system-ui,sans-serif;
+  --fb:"Manrope",system-ui,sans-serif;
+}

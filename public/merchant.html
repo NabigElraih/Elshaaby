@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Elshaaby Merchant panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Cairo:wght@500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F2FF;--card:#FFFFFF;--ink:#1D1236;--muted:#66587F;--line:#E3D8F7;--gold:#B79BFF;--tile:#EFE6FF;--gloss:linear-gradient(135deg,#6A2FE0,#C42A86);--sig:linear-gradient(135deg,#8A4DFF,#FF5FA8 55%,#38D9B0);--page:linear-gradient(180deg,#F7F2FF,#E8DCFF);--thbg:linear-gradient(180deg,#EFE6FF,#F7F2FF);--brand-ink:#FFFFFF;--cta1:#6A2FE0;--cta2:#C42A86;--a1:#8A4DFF;--a2:#FF5FA8;--a3:#38D9B0;--fh:"Poppins",system-ui,sans-serif;--fb:"Poppins",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#120B24;--card:#1B1233;--ink:#F3EEFF;--muted:#B8A9D9;--line:#352A57;--gold:#6E57B8;--tile:#241A41;--gloss:linear-gradient(135deg,#7C4DFF,#C42A86);--sig:linear-gradient(135deg,#7C5CFF,#FF4FD8 55%,#3DD9FF);--page:linear-gradient(180deg,#120B24,#1E1240);--thbg:linear-gradient(180deg,#241A41,#120B24);--brand-ink:#FFFFFF;--cta1:#7C4DFF;--cta2:#C42A86;--a1:#7C5CFF;--a2:#FF4FD8;--a3:#3DD9FF;--fh:"Poppins",system-ui,sans-serif;--fb:"Poppins",system-ui,sans-serif}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--page,var(--bg));color:var(--ink);font:15px/1.5 var(--fb)}
+h1,h2,h3{font-family:var(--fh);margin:0;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:500}
+.btn.pri{background:var(--gloss);color:var(--brand-ink);border:0;font-weight:600}
+
+input,select,textarea{padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);width:100%}
+.login{position:relative;overflow:hidden;max-width:380px;margin:12vh auto;padding:36px 32px 32px;background:var(--card);border:1px solid var(--gold);border-radius:8px;text-align:center}
+.login::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--sig)}
+.login h1{font-size:2.4rem;margin-bottom:4px}.login p{color:var(--muted);margin:0 0 20px}.login input{margin-bottom:12px}
+.err{color:#c0392b;min-height:1.4em;font-size:.9rem;margin:0 0 8px}
+header{position:relative;display:flex;align-items:center;gap:12px;padding:17px 24px 14px;border-bottom:1px solid var(--line);background:var(--card)}
+header::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--sig)}
+header h1{font-size:1.8rem}header span{color:var(--muted)}.hbtns{margin-inline-start:auto;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 12px}.th2{width:124px;border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;display:flex;flex-direction:column;gap:5px}.th2 img{width:100%;height:92px;object-fit:cover;border-radius:6px}.th2 .btn{font-size:.75rem;padding:4px 8px}.ogrp{border:1px solid var(--line);border-radius:8px;padding:10px;margin:10px 0}
+.crow{display:grid;grid-template-columns:1fr 1fr 1fr 36px;gap:8px;margin-bottom:8px}.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}.pgrid textarea{resize:vertical}input[type=color]{padding:3px;height:42px}.dlg .tw{max-height:50vh;overflow:auto}
+main{max-width:1200px;margin:auto;padding:24px 20px 60px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.stat small{color:var(--muted);display:block}.stat b{font:700 1.7rem/1.25 var(--fh);background:var(--sig);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--ink)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tools input{flex:1;min-width:200px}.tools select{width:auto}
+.tw{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th,td{padding:12px 14px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--thbg)}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--tile)}tr:last-child td{border-bottom:0}
+.b{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:600;background:var(--tile);color:var(--muted)}
+.b.ok{background:#dff1e6;color:#1e6b3f}.b.warn{background:#f7e9c8;color:#7a5a12}.b.bad{background:#f8dcd8;color:#a3281b}.b.info{background:#dce8f7;color:#1f4f8a}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.dlg{background:var(--card);border-radius:10px;max-width:880px;width:100%;max-height:92vh;overflow:auto;padding:26px}
+.dlg h2{font-size:1.9rem;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.x{border:0;background:none;font-size:1.8rem;line-height:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.grid2 h3{font-size:1.15rem;color:var(--gold);margin-bottom:4px}.grid2 p{margin:0}
+.items{border-top:1px solid var(--line);margin:10px 0}
+.items div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+label small{display:block;color:var(--muted);margin-bottom:4px}
+.refund{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.refund .row{align-items:end;margin:8px 0}.muted{color:var(--muted);margin:6px 0 10px;font-size:.9rem}.btn.danger{border-color:#c0392b;color:#c0392b}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:20}
+@media(max-width:700px){.crow,.pgrid{grid-template-columns:1fr}.crow .x{justify-self:end}}
+@media(max-width:560px){.grid2,.row{grid-template-columns:1fr}header{padding:12px 14px}}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+.tabs button{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.tabs button[aria-current=true]{background:var(--gloss);color:var(--brand-ink);border-color:transparent}
+.note{background:var(--tile);border:1px solid var(--line);border-inline-start:4px solid var(--gold);padding:10px 14px;border-radius:6px;margin-bottom:14px}
+.ocard{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:14px}
+.ohead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.ship{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;align-items:end;margin-top:6px}
+.form{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:18px;max-width:760px}
+.form h2{font-size:1.5rem;margin-bottom:6px}
+@media(max-width:700px){.ship{grid-template-columns:1fr}}
+</style><link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<section class="lg" id="login" hidden>
+  <div class="lg-hero">
+    <div class="lg-logo">Elshaaby</div>
+    <div>
+      <h2>Grow your shop with Elshaaby</h2>
+      <p>Your products, orders and earnings, all in one calm place.</p>
+      <ul><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Sales, earnings and what you are owed</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Orders to ship, at a glance</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Your products and stock in one place</li></ul>
+    </div>
+    <small>© 2026 Elshaaby · Merchant panel</small>
+  </div>
+  <div class="lg-side">
+    <div class="lg-card">
+      <div class="lg-badge"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 118 0v2.5M12 15v2"/></svg></div>
+      <h1>Welcome back</h1><p class="lg-sub">Sign in to your merchant panel</p>
+      <form id="lf">
+        <label for="em">Email</label>
+        <input type="email" id="em" class="lg-email" placeholder="you@yourshop.com" autocomplete="username" required autofocus>
+        <label for="pw" style="margin-top:14px">Password</label>
+        <div class="pwrap"><input type="password" id="pw" placeholder="Enter your password" autocomplete="current-password" required><button type="button" id="pwtoggle" class="pweye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button></div>
+        <p class="err" id="lerr" role="alert"></p>
+        <button class="btn pri big" id="lbtn">Sign in</button>
+      </form>
+      <p class="lg-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 118 0v2.5M12 15v2"/></svg> Your store gave you this email and a temporary password.</p>
+    </div>
+  </div>
+</section>
+<section class="login" id="pwscreen" hidden>
+  <h1>Choose a new password</h1><p>Please replace the temporary password before you continue.</p>
+  <form id="pf"><input type="password" id="cp" placeholder="Current (temporary) password" autocomplete="current-password" required><input type="password" id="np" placeholder="New password (10+ characters, letters and numbers)" autocomplete="new-password" required><input type="password" id="np2" placeholder="Repeat the new password" autocomplete="new-password" required>
+  <p class="err" id="perr" role="alert"></p><button class="btn pri" style="width:100%">Save password</button></form>
+</section>
+<div id="app" hidden>
+  <aside class="side" id="side" aria-label="Merchant menu">
+    <div class="sbrand"><span class="slogo">Elshaaby</span><span class="stag">Merchant</span></div>
+    <p class="sstore" id="store"></p>
+    <nav class="snav">
+      <p class="sgrp">Overview</p>
+      <button class="sitem" data-tab="overview" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="9" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span></button>
+      <p class="sgrp">Selling</p>
+      <button class="sitem" data-tab="products" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/></svg><span>Products</span></button><button class="sitem" data-tab="orders" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Orders</span></button>
+      <p class="sgrp">Money</p>
+      <button class="sitem" data-tab="payouts" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg><span>Payouts</span></button>
+      <p class="sgrp">Settings</p>
+      <button class="sitem" data-tab="account" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0A2.7 2.7 0 0020 9"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></svg><span>Account</span></button>
+    </nav>
+    <div class="sfoot"><a class="sitem" href="/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg><span>View store</span></a><button class="sitem" id="out" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H6a2 2 0 00-2 2v12a2 2 0 002 2h3M16 8l4 4-4 4M20 12H9"/></svg><span>Sign out</span></button></div>
+  </aside>
+  <div class="shade" id="shade" hidden></div>
+  <div class="content">
+    <div class="topbar"><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button><h1 id="ttl">Dashboard</h1></div>
+    <main id="view"></main>
+  </div>
+</div>
+<div class="scrim" id="scrim" hidden><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" hidden></div>
+<script src="dashboard.js"></script>
+<script>
+// If the shared style files did not load (for example the page was opened without the store, or panel.css was left behind), say so plainly instead of showing a broken page.
+if(typeof getComputedStyle==="function"&&!getComputedStyle(document.documentElement).getPropertyValue("--panel-ok").trim()){const w=document.createElement("div");w.id="stylewarn";w.setAttribute("role","alert");w.style.cssText="position:fixed;z-index:99;left:12px;right:12px;top:12px;padding:14px 18px;border-radius:12px;background:#fde4e2;color:#7a1d16;font:600 15px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)";w.textContent="This page is missing its style files (panel.css, dashboard.css, dashboard.js). Open it through the store, for example http://localhost:3000/admin, or keep those files in the same folder as this page.";document.body.appendChild(w)}
+
+
+const $=s=>document.querySelector(s);
+const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=(n,c)=>{if(n==null)return"–";c=c||"USD";try{return new Intl.NumberFormat("en",{style:"currency",currency:c,minimumFractionDigits:Number.isInteger(+n)?0:2,maximumFractionDigits:2}).format(n)}catch{return c+" "+n}};
+const BASE="/api/merchant";
+let ME=null,CAT=null,TAB="overview",ORDERS=[],OFILTER="ship";
+const PAYST={paid:["Paid","ok"],cod_pending:["Cash on delivery","warn"],cod_paid:["Paid","ok"],partially_refunded:["Partly refunded","warn"],refunded:["Refunded","bad"]};
+const FUL={new:["To ship","info"],shipped:["Shipped","warn"],delivered:["Delivered","ok"]};
+const SHIPPABLE=["paid","cod_pending","cod_paid","partially_refunded"];
+const badge=(m,k)=>{const [l,c]=m[k]||[k,""];return `<span class="b ${c}">${esc(l)}</span>`};
+const when=s=>s?esc(new Date(s).toLocaleString()):"–";
+function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2400)}
+function screen(id){for(const s of ["login","pwscreen","app"])$("#"+s).hidden=s!==id}
+function showLogin(){screen("login")}
+function showPw(){screen("pwscreen")}
+async function api(p,o={}){const r=await fetch(BASE+p,{credentials:"same-origin",headers:{"Content-Type":"application/json"},...o});let j={};try{j=await r.json()}catch{}
+ if(r.status===401&&p!=="/login"){showLogin();throw new Error(j.error||"Please sign in.")}
+ if(r.status===403&&j.code==="password"){showPw();throw new Error(j.error)}
+ if(!r.ok)throw new Error(j.error||"Something went wrong.");return j}
+async function loadCat(){CAT=await api("/catalog");return CAT}
+async function boot(){try{ME=(await api("/me")).merchant;if(ME.mustChangePw){showPw();return}screen("app");$("#store").textContent=ME.storeName;await go(TAB)}catch(e){}}
+const TITLES={overview:"Dashboard",products:"Products",orders:"Orders",payouts:"Payouts",account:"Account"};
+function closeSide(){const sd=$("#side");if(sd.classList)sd.classList.remove("open");$("#shade").hidden=true;$("#burger").setAttribute("aria-expanded","false")}
+async function go(tab){TAB=tab;closeSide();document.querySelectorAll(".sitem[data-tab]").forEach(b=>{if(b.dataset.tab===tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});$("#ttl").textContent=TITLES[tab]||"";$("#view").innerHTML='<p class="muted">Loading…</p>';
+ try{await({overview:rOverview,products:rProducts,orders:rOrders,payouts:rPayouts,account:rAccount}[tab])()}catch(e){$("#view").innerHTML=`<div class="note">${esc(e.message)}</div>`}}
+function shellClick(e){const t=e.target.closest&&e.target.closest("[data-tab],#burger,#shade");if(!t)return;
+ if(t.id==="burger"){const sd=$("#side"),on=!sd.classList.contains("open");sd.classList.toggle("open",on);$("#shade").hidden=!on;t.setAttribute("aria-expanded",on);return}
+ if(t.id==="shade"){closeSide();return}go(t.dataset.tab)}
+document.addEventListener("click",shellClick);document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSide()});
+
+// ---------- overview
+const DASH={days:30,cur:null,data:null};
+async function rOverview(){const [cat,me]=await Promise.all([loadCat(),api("/me")]);ME=me.merchant;const pend=cat.products.filter(p=>p.status==="pending").length;
+ $("#view").innerHTML=`${ME.bank?"":'<div class="note"><strong>Add your bank details</strong> under Account so the store can pay you.</div>'}${pend?`<div class="note">${pend} of your products ${pend>1?"are":"is"} waiting for the store's approval before customers can see ${pend>1?"them":"it"}.</div>`:""}<div id="dashBody"><p class="muted">Loading the dashboard…</p></div><p class="muted">Your balance is what customers paid for your items, minus the store's commission and any refunds, that hasn't been paid out to you yet. Shipping fees and promo discounts are handled by the store.</p>`;await loadDash()}
+async function loadDash(){const el=$("#dashBody");if(!el)return;try{const d=await api("/dashboard?days="+DASH.days);DASH.data=d;if(!d.currencies.includes(DASH.cur))DASH.cur=d.currencies[0];drawDash()}catch(e){el.innerHTML=`<div class="dcard w12"><h3>Dashboard</h3><p class="err">${esc(e.message)}</p></div>`}}
+function drawDash(){const el=$("#dashBody");if(el&&DASH.data)el.innerHTML=Dash.render(DASH.data,{cur:DASH.cur})}
+function dashClick(e){const t=e.target&&e.target.closest?e.target.closest("[data-days],[data-cur],[data-go]"):null;if(!t||!$("#dashBody"))return;const d=t.dataset;if(d.days){DASH.days=+d.days;loadDash()}else if(d.cur){DASH.cur=d.cur;drawDash()}else if(d.go)go(d.go)}
+
+// ---------- products (the add/edit form is shared with the admin page)
+const statusOf=p=>p.status==="pending"?["Waiting for approval","warn"]:p.hidden?["Paused",""]:["Live","ok"];
+function prodList(){setTimeout(()=>{$("#scrim").hidden=true;if(TAB==="products")rProducts()},0);return""}
+async function rProducts(){const j=await loadCat();
+ $("#view").innerHTML=`<div class="tools"><button class="btn pri" id="addp">+ Add product</button></div>${ME&&ME.requireApproval?'<p class="muted">New products go live after the store approves them.</p>':""}
+ <div class="tw"><table><thead><tr><th>Name</th><th>Category</th><th>USD</th><th>SDG</th><th>Stock</th><th>Status</th><th></th></tr></thead><tbody>${j.products.map(p=>{const s=statusOf(p);return `<tr><td>${esc(p.name.en)}</td><td>${esc(catLabel(j,p.cat))}</td><td>${money(p.usd,"USD")}</td><td>${money(p.sdg,"SDG")}</td><td>${stockCell(p)}</td><td><span class="b ${s[1]}">${s[0]}</span></td><td><button class="btn" data-editp="${p.id}">Edit</button> <button class="btn danger" data-delp="${p.id}">Delete</button></td></tr>`}).join("")}</tbody></table>${j.products.length?"":'<div class="empty">You haven\'t added any products yet. Press "Add product" to start.</div>'}</div>`}
+
+// ---------- orders
+async function rOrders(){ORDERS=await api("/orders");drawOrders()}
+function drawOrders(){const list=ORDERS.filter(o=>OFILTER==="all"||(o.part.status==="new"&&SHIPPABLE.includes(o.status)));
+ $("#view").innerHTML=`<div class="tools"><select id="of" aria-label="Filter orders"><option value="ship" ${OFILTER==="ship"?"selected":""}>Orders to ship</option><option value="all" ${OFILTER==="all"?"selected":""}>All orders</option></select><button class="btn" id="orf">Refresh</button></div>
+ ${list.map(o=>{const t=o.shipTo||{},can=SHIPPABLE.includes(o.status);return `<div class="ocard" data-o="${esc(o.orderNo)}"><div class="ohead"><strong>${esc(o.orderNo)}</strong>${badge(PAYST,o.status)}${badge(FUL,o.part.status)}<span class="muted">${when(o.at)}</span></div>
+ <div class="items">${o.items.map(i=>`<div><span>${esc(i.qty)} × ${esc(i.name)}${i.variant?` <small class="muted">(${esc(i.variant)})</small>`:""}</span><span>${money(i.total,o.currency)}</span></div>`).join("")}<div><strong>Your items</strong><strong>${money(o.gross,o.currency)}</strong></div></div>
+ <div class="pgrid"><div><small class="muted">Ship to</small><br>${esc(t.name||"")}<br>${esc(t.line1||"")}${t.line2?"<br>"+esc(t.line2):""}<br>${esc([t.city,t.postal].filter(Boolean).join(", "))}<br>${esc(t.country||"")}<br>${esc(t.phone||"")}</div>
+ <div style="grid-column:span 2">${can?`<small class="muted">Your shipment</small><div class="ship"><label><small>Status</small><select data-st>${Object.keys(FUL).map(k=>`<option value="${k}" ${k===o.part.status?"selected":""}>${FUL[k][0]}</option>`).join("")}</select></label><label><small>Tracking number (optional)</small><input data-tr value="${esc(o.part.tracking||"")}" maxlength="100"></label><button class="btn pri" data-ship="${esc(o.orderNo)}">Save</button></div><p class="err" data-err role="alert"></p>`:`<p class="muted">This order can't be shipped because it was refunded or isn't paid yet.</p>`}</div></div></div>`}).join("")||'<div class="empty">No orders here yet.</div>'}`}
+
+// ---------- payouts
+const ENTRY={sale:"Sale",refund:"Refund",payout:"Paid to you"};
+async function rPayouts(){const j=await api("/balance"),cs=Object.entries(j.balances);
+ $("#view").innerHTML=`<div class="tw"><table><thead><tr><th>Currency</th><th>Sales</th><th>Store commission</th><th>Refunds</th><th>Paid to you</th><th>Balance</th></tr></thead><tbody>${cs.map(([c,b])=>`<tr><td><strong>${esc(c)}</strong></td><td>${money(b.sales,c)}</td><td>${money(b.commission,c)}</td><td>${money(b.refunds,c)}</td><td>${money(b.payouts,c)}</td><td><strong>${money(b.balance,c)}</strong></td></tr>`).join("")}</tbody></table>${cs.length?"":'<div class="empty">No sales yet.</div>'}</div>
+ <h2 style="margin:22px 0 8px">History</h2><div class="tw"><table><thead><tr><th>Date</th><th>What</th><th>Order or reference</th><th>Amount</th></tr></thead><tbody>${j.entries.map(e=>`<tr><td>${when(e.at)}</td><td>${esc(ENTRY[e.type]||e.type)}</td><td>${esc(e.orderNo||e.reference||"")}</td><td>${money(e.net,e.currency)}</td></tr>`).join("")}</tbody></table>${j.entries.length?"":'<div class="empty">Nothing here yet.</div>'}</div>
+ <p class="muted">Payouts are sent to your bank account by the store and recorded here.</p>`}
+
+// ---------- account
+async function rAccount(){ME=(await api("/me")).merchant;const b=ME.bank;
+ $("#view").innerHTML=`<div class="form"><h2>Your store</h2><p>${esc(ME.storeName)}<br><span class="muted">${esc(ME.email)} · The store keeps ${esc(ME.commissionPct)}% of each sale.</span></p></div>
+ <div class="form"><h2>Bank account for payouts</h2>${ME.bankStorageReady?"":'<div class="note">Bank details can\'t be saved yet because the store hasn\'t finished setting up secure storage. Please tell the store owner.</div>'}
+ ${b?`<p>Saved: <strong>${esc(b.holder)}</strong>, ${esc(b.bank)} (${esc(b.country)}), account ${esc(b.masked)}.<br><span class="muted">For your safety the full number is never shown again. Fill in the form to replace it.</span></p>`:'<p class="muted">Add the bank account that should receive your payouts.</p>'}
+ <form id="bf"><div class="pgrid"><label><small>Account holder name *</small><input id="bh" required maxlength="80"></label><label><small>Bank name *</small><input id="bb" required maxlength="80"></label><label><small>Country of the bank (2 letters, e.g. SD) *</small><input id="bc" required maxlength="2" style="text-transform:uppercase"></label></div>
+ <div class="pgrid"><label><small>Account number or IBAN *</small><input id="ba" required maxlength="44" dir="ltr" autocomplete="off"></label><label><small>SWIFT/BIC (optional)</small><input id="bs" maxlength="11" dir="ltr"></label><label><small>Notes for the store (optional)</small><input id="bn" maxlength="200"></label></div>
+ <p class="err" id="berr" role="alert"></p><button class="btn pri" ${ME.bankStorageReady?"":"disabled"}>Save bank details</button></form></div>
+ <div class="form"><h2>Change password</h2><form id="cf"><div class="pgrid"><label><small>Current password</small><input type="password" id="cp2" autocomplete="current-password" required></label><label><small>New password (10+ characters, letters and numbers)</small><input type="password" id="np3" autocomplete="new-password" required></label><label><small>Repeat the new password</small><input type="password" id="np4" autocomplete="new-password" required></label></div><p class="err" id="cerr" role="alert"></p><button class="btn pri">Change password</button></form></div>`}
+
+
+// ---- product form (shared with the admin page)
+const LANG3=["en","fr","ar"],LBL={en:"English",fr:"Français",ar:"العربية"};
+const catLabel=(j,id)=>(j.categories.find(c=>c.id===id)||{names:{en:id}}).names.en;
+function prodForm(j,p){p=p||{};FIMGS=[...(p.images||(p.img?[p.img]:[]))];FSTOCK={...(p.stock||{})};const nm=p.name||{},ds=p.desc||{},sp=p.spec||{},rtl=l=>l==="ar"?'dir="rtl"':"";
+ return `<h2>${p.id?"Edit product":"Add product"}<button class="x" data-close aria-label="Close">×</button></h2>
+ <div class="pgrid">${LANG3.map(l=>`<label><small>Name (${LBL[l]})${l==="en"?" *":""}</small><input id="pn-${l}" value="${esc(nm[l]||"")}" ${rtl(l)}></label>`).join("")}</div>
+ <div class="pgrid">${LANG3.map(l=>`<label><small>Description (${LBL[l]})</small><textarea id="pd-${l}" rows="3" ${rtl(l)}>${esc(ds[l]||"")}</textarea></label>`).join("")}</div>
+ <div class="pgrid">${LANG3.map(l=>`<label><small>Short detail (${LBL[l]}), e.g. size</small><input id="ps-${l}" value="${esc(sp[l]||"")}" ${rtl(l)}></label>`).join("")}</div>
+ <div class="pgrid"><label><small>Category *</small><select id="pc">${j.categories.map(c=>`<option value="${esc(c.id)}" ${c.id===p.cat?"selected":""}>${esc(c.names.en)}</option>`).join("")}</select></label>
+ <label><small>Fashion group (Fashion only)</small><select id="pg"><option value="">None</option>${["Men","Women","Kids"].map(g=>`<option ${g===p.g?"selected":""}>${g}</option>`).join("")}</select></label>
+ <label style="display:none"><small>Picture style</small><select id="pt">${j.shapes.map(s=>`<option value="${s}" ${s===(p.type||"box")?"selected":""}>${s[0].toUpperCase()+s.slice(1)}</option>`).join("")}</select></label></div>
+ <div class="pgrid"><label><small>Price in US dollars *</small><input id="pu" type="number" step="0.01" min="0.01" value="${esc(p.usd??"")}"></label><label><small>Fixed price in Sudanese pounds *</small><input id="pz" type="number" step="1" min="1" value="${esc(p.sdg??"")}"></label><label style="display:none"><small>Colour of the drawing</small><input id="pcol" type="color" value="${esc(p.col||"#6A2FE0")}"></label></div>
+ <div class="photos"><small>Photos (up to 5; the first one is the cover)</small><div id="pimgs" class="thumbs"></div>
+ <div class="pgrid"><label><small>Upload photos</small><input type="file" id="pfile" accept="image/jpeg,image/png,image/webp" multiple></label><label><small>Or add a photo address (https://)</small><input id="purl" dir="ltr" placeholder="https://..."></label><label><small>&nbsp;</small><button class="btn" type="button" id="addurl">Add address</button></label></div></div>
+ <div><h3 style="font-size:1.2rem;margin:14px 0 4px">Options (optional)</h3><p class="muted">For things like size or color. Customers must pick one value from each option before they can add the product to the cart. Up to 3 options. French and Arabic values need the same number of items as the English ones, or leave them empty to reuse the English ones.</p><div id="opts">${(p.options||[]).map(optRow).join("")}</div><button class="btn" type="button" id="addopt">+ Add option</button></div>
+ <div class="ogrp"><label style="display:block"><input type="checkbox" id="ptrack" ${p.tracked?"checked":""} style="width:auto"> <strong>Count stock for this product</strong></label><p class="muted">When on, customers can't order more than you have, stock is held while a card payment is in progress, and every order reduces it. Stock goes back if a payment times out or fails, or if you cancel the order. Leave it off for items you never run out of.</p><div id="stocktbl"></div><button class="btn" type="button" id="stockrefresh">Update the list from the options above</button></div>
+ <label style="display:block;margin-top:12px"><input type="checkbox" id="pvis" ${p.hidden?"":"checked"} style="width:auto"> Visible in the store</label>
+ <p class="err" id="derr" role="alert"></p><div class="acts"><button class="btn pri" id="saveP" ${p.id?`data-id="${p.id}"`:""}>Save product</button><button class="btn" id="backP" type="button">Back to list</button></div>`}
+async function saveProduct(id){const v=k=>$("#"+k).value,l3=p=>Object.fromEntries(LANG3.map(l=>[l,v(p+"-"+l)]));
+ const body={name:l3("pn"),desc:l3("pd"),spec:l3("ps"),cat:v("pc"),g:v("pg")||undefined,type:v("pt"),usd:parseFloat(v("pu")),sdg:parseFloat(v("pz")),col:v("pcol"),images:FIMGS,options:readOpts(),tracked:$("#ptrack").checked,stock:Object.fromEntries([...document.querySelectorAll("#stocktbl [data-sk]")].map(i=>[i.dataset.sk,i.value])),hidden:!$("#pvis").checked};
+ try{await api(id?"/products/"+id:"/products",{method:id?"PUT":"POST",body:JSON.stringify(body)});await loadCat();$("#dlg").innerHTML=prodList(CAT);toast("Product saved")}catch(e){$("#derr").textContent=e.message}}
+let FIMGS=[],FSTOCK={};
+function combos(opts){const lists=opts.map(g=>(g.values.en||"").split(/[,،\n]/).map(s=>s.trim()).filter(Boolean));if(lists.some(l=>!l.length))return[];let out=[{k:[],l:[]}];lists.forEach((vals,gi)=>{out=out.flatMap(c=>vals.map((v,vi)=>({k:[...c.k,vi],l:[...c.l,`${opts[gi].name.en||"Option"}: ${v}`]})))});return out.map(c=>({key:c.k.join("."),label:c.l.join(" · ")}))}
+function renderStock(){const box=$("#stocktbl");if(!box)return;document.querySelectorAll("#stocktbl [data-sk]").forEach(i=>FSTOCK[i.dataset.sk]=i.value);
+ if(!$("#ptrack").checked){box.innerHTML="";return}const cs=combos(readOpts());
+ box.innerHTML=cs.length>100?'<p class="err">Too many option combinations to count stock for (the limit is 100).</p>':`<div class="items">${cs.map(c=>`<div><span>${esc(c.label||"In stock")}</span><input type="number" min="0" step="1" data-sk="${esc(c.key)}" value="${esc(FSTOCK[c.key]??0)}" style="width:110px" aria-label="Stock: ${esc(c.label||"this product")}"></div>`).join("")}</div>`}
+const stockCell=p=>{if(!p.tracked)return"–";const v=Object.values(p.stock||{});return v.reduce((x,y)=>x+y,0)+(v.some(n=>n<=5)?' <span class="b warn">Low</span>':"")};
+const THUMB=(u,i)=>`<div class="th2"><img src="${esc(u)}" alt="">${i===0?'<span class="b ok">Cover</span>':`<button class="btn" type="button" data-mk="${i}">Make cover</button>`}<button class="btn danger" type="button" data-rm="${i}">Remove</button></div>`;
+function renderThumbs(){const b=$("#pimgs");if(b)b.innerHTML=FIMGS.map(THUMB).join("")||'<span class="muted">No photos yet. The store shows a drawing until you add one.</span>'}
+async function shrink(file){const bmp=await createImageBitmap(file),k=Math.min(1,1400/Math.max(bmp.width,bmp.height)),c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);return new Promise((r,j)=>c.toBlob(b=>b?r(b):j(new Error("Could not read that photo.")),"image/jpeg",.86))}
+async function uploadFiles(files){const err=$("#derr");err.textContent="";for(const f of files){if(FIMGS.length>=5){err.textContent="You can add up to 5 photos.";break}
+ try{const blob=await shrink(f),r=await fetch(BASE+"/upload",{method:"POST",credentials:"same-origin",headers:{"Content-Type":blob.type},body:blob}),j=await r.json().catch(()=>({}));if(r.status===401){showLogin();return}if(!r.ok)throw new Error(j.error||"Upload failed.");FIMGS.push(j.url);renderThumbs()}catch(e){err.textContent=e.message}}}
+function optRow(g){g=g||{};const n=g.name||{},v=g.values||[],j=l=>v.map(x=>x[l]).join(", "),aj=f=>v.some(x=>x[f])?v.map(x=>x[f]||0).join(", "):"";return `<div class="ogrp"><div class="pgrid">${LANG3.map(l=>`<label><small>Option name (${LBL[l]}), e.g. Size</small><input data-on="${l}" value="${esc(n[l]||"")}" ${l==="ar"?'dir="rtl"':""}></label>`).join("")}</div><div class="pgrid">${LANG3.map(l=>`<label><small>Values (${LBL[l]}), separated by commas</small><input data-ov="${l}" value="${esc(j(l))}" ${l==="ar"?'dir="rtl"':""}></label>`).join("")}</div><div class="pgrid"><label><small>Price change in US dollars per value (optional), e.g. 0, 0, 5</small><input data-oa="usd" value="${esc(aj("usd"))}" dir="ltr"></label><label><small>Price change in Sudanese pounds per value (optional)</small><input data-oa="sdg" value="${esc(aj("sdg"))}" dir="ltr"></label></div><button type="button" class="btn danger" data-rmopt>Remove this option</button></div>`}
+function readOpts(){return [...document.querySelectorAll("#opts .ogrp")].map(r=>({name:Object.fromEntries([...r.querySelectorAll("[data-on]")].map(i=>[i.dataset.on,i.value])),values:Object.fromEntries([...r.querySelectorAll("[data-ov]")].map(i=>[i.dataset.ov,i.value])),usd:(r.querySelector("[data-oa=usd]")||{}).value,sdg:(r.querySelector("[data-oa=sdg]")||{}).value})).filter(g=>g.name.en.trim()||g.values.en.trim())}
+$("#scrim").addEventListener("change",e=>{if(e.target.id==="ptrack")renderStock();if(e.target.id==="pfile"){uploadFiles([...e.target.files]);e.target.value=""}});
+const productClick=async e=>{const t=e.target.closest("button");if(!t||!CAT)return;
+ if(t.id==="stockrefresh"){renderStock();return}
+ if(t.dataset.mk){const i=+t.dataset.mk;FIMGS.unshift(...FIMGS.splice(i,1));renderThumbs();renderStock();return}
+ if(t.dataset.rm){FIMGS.splice(+t.dataset.rm,1);renderThumbs();renderStock();return}
+ if(t.id==="addurl"){const u=$("#purl").value.trim();if(u){if(FIMGS.length>=5){$("#derr").textContent="You can add up to 5 photos.";return}FIMGS.push(u);$("#purl").value="";renderThumbs()}return}
+ if(t.id==="addopt"){if(document.querySelectorAll("#opts .ogrp").length>=3){$("#derr").textContent="Up to 3 options.";return}$("#opts").insertAdjacentHTML("beforeend",optRow());return}
+ if("rmopt" in t.dataset){t.closest(".ogrp").remove();return}
+ if(t.id==="addp"){$("#dlg").innerHTML=prodForm(CAT);renderThumbs();renderStock();return}
+ if(t.dataset.editp){$("#dlg").innerHTML=prodForm(CAT,CAT.products.find(x=>x.id==t.dataset.editp));renderThumbs();renderStock();return}
+ if(t.id==="backP"){$("#dlg").innerHTML=prodList(CAT);return}
+ if(t.id==="saveP")return saveProduct(t.dataset.id);
+ if(t.dataset.delp){const p=CAT.products.find(x=>x.id==t.dataset.delp);if(!confirm(`Delete "${p.name.en}" from the store? Past orders are not affected.`))return;
+  try{await api("/products/"+p.id,{method:"DELETE"});await loadCat();$("#dlg").innerHTML=prodList(CAT);toast("Product deleted")}catch(x){$("#derr").textContent=x.message}}};
+
+// ---------- events
+$("#lf").onsubmit=async e=>{e.preventDefault();$("#lerr").textContent="";const b=$("#lbtn");b.disabled=true;b.textContent="Signing in…";try{await api("/login",{method:"POST",body:JSON.stringify({email:$("#em").value,password:$("#pw").value})});$("#pw").value="";await boot()}catch(x){$("#lerr").textContent=x.message}b.disabled=false;b.textContent="Sign in"};
+$("#pf").onsubmit=async e=>{e.preventDefault();$("#perr").textContent="";const n=$("#np").value;if(n!==$("#np2").value){$("#perr").textContent="The two new passwords don't match.";return}
+ try{await api("/password",{method:"POST",body:JSON.stringify({current:$("#cp").value,next:n})});$("#cp").value=$("#np").value=$("#np2").value="";await boot();toast("Password changed")}catch(x){$("#perr").textContent=x.message}};
+$("#out").onclick=async()=>{await api("/logout",{method:"POST"}).catch(()=>{});showLogin()};
+$("#view").addEventListener("click",dashClick);
+$("#pwtoggle").onclick=()=>{const p=$("#pw"),show=p.type==="password";p.type=show?"text":"password";const t=$("#pwtoggle");t.setAttribute("aria-pressed",show);t.setAttribute("aria-label",show?"Hide password":"Show password")};
+$("#view").addEventListener("change",e=>{if(e.target.id==="of"){OFILTER=e.target.value;drawOrders()}});
+$("#view").addEventListener("submit",async e=>{e.preventDefault();
+ if(e.target.id==="bf"){$("#berr").textContent="";const v=k=>$("#"+k).value;try{await api("/bank",{method:"PUT",body:JSON.stringify({holder:v("bh"),bank:v("bb"),country:v("bc"),account:v("ba"),swift:v("bs"),notes:v("bn")})});toast("Bank details saved");rAccount()}catch(x){$("#berr").textContent=x.message}}
+ if(e.target.id==="cf"){$("#cerr").textContent="";if($("#np3").value!==$("#np4").value){$("#cerr").textContent="The two new passwords don't match.";return}try{await api("/password",{method:"POST",body:JSON.stringify({current:$("#cp2").value,next:$("#np3").value})});toast("Password changed");rAccount()}catch(x){$("#cerr").textContent=x.message}}});
+$("#view").addEventListener("click",async e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.id==="orf"){rOrders();return}
+ if(t.dataset.ship){const card=t.closest(".ocard"),err=card.querySelector("[data-err]");err.textContent="";try{const u=await api("/orders/"+encodeURIComponent(t.dataset.ship),{method:"PATCH",body:JSON.stringify({status:card.querySelector("[data-st]").value,tracking:card.querySelector("[data-tr]").value})});ORDERS=ORDERS.map(o=>o.orderNo===u.orderNo?u:o);toast("Saved");drawOrders()}catch(x){err.textContent=x.message}return}
+ if(t.dataset.editp||t.id==="addp"||t.dataset.delp){if(!t.dataset.delp)$("#scrim").hidden=false;productClick(e)}});
+$("#scrim").addEventListener("click",e=>{if(e.target.id==="scrim"||e.target.closest("[data-close]"))$("#scrim").hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#scrim").hidden=true});
+boot();
+
+</script>
+</body>
+</html>

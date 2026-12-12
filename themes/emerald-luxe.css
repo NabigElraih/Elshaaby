@@ -1,0 +1,34 @@
+/* Emerald Luxe: Dark, rich and premium. Emerald, gold and mint on deep green. */
+/* google-fonts: Sora:wght@400;500;700;800 */
+/* mode: dark */
+:root{
+  --bg:#06130F;
+  --bg2:#0E2B20;
+  --surface:#0E2B20;
+  --ink:#F3FBF6;
+  --muted:#A9C9B8;
+  --line:#1D4A39;
+  --accent:#0B7A4E;
+  --accent-ink:#FFFFFF;
+  --gold:#2E8F6A;
+  --gold2:#F5C451;
+  --brand:#0B7A4E;
+  --brand-ink:#FFFFFF;
+  --brand-text:#F5C451;
+  --tile:#123A2C;
+  --blush:#F5C451;
+  --burgundy:#FF8A7A;
+  --cta1:#0B7A4E;
+  --cta2:#9A5B0A;
+  --cta-ink:#FFFFFF;
+  --c1:rgba(31,209,139,.26);
+  --c2:rgba(245,196,81,.10);
+  --c3:rgba(124,240,198,.10);
+  --stroke:rgba(255,255,255,.16);
+  --shadow:0 24px 50px -22px rgba(31,209,139,.55);
+  --a1:#1FD18B;
+  --a2:#F5C451;
+  --a3:#7CF0C6;
+  --fh:"Sora",system-ui,sans-serif;
+  --fb:"Sora",system-ui,sans-serif;
+}

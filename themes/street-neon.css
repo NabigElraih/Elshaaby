@@ -1,0 +1,34 @@
+/* Street Neon: Loud, urban and youthful. Neon lime, orange and yellow on graphite. */
+/* google-fonts: Space+Grotesk:wght@400;500;700 */
+/* mode: dark */
+:root{
+  --bg:#0E0F12;
+  --bg2:#1B1D23;
+  --surface:#1B1D23;
+  --ink:#F6F7F2;
+  --muted:#B2B6A8;
+  --line:#2C2F38;
+  --accent:#C6FF3D;
+  --accent-ink:#0E0F12;
+  --gold:#7D9A2B;
+  --gold2:#FF6A1F;
+  --brand:#C6FF3D;
+  --brand-ink:#0E0F12;
+  --brand-text:#C6FF3D;
+  --tile:#23262E;
+  --blush:#FF6A1F;
+  --burgundy:#FF6A1F;
+  --cta1:#C6FF3D;
+  --cta2:#FFD23D;
+  --cta-ink:#0E0F12;
+  --c1:rgba(198,255,61,.16);
+  --c2:rgba(255,106,31,.12);
+  --c3:rgba(255,255,255,.06);
+  --stroke:rgba(255,255,255,.16);
+  --shadow:0 24px 50px -22px rgba(198,255,61,.4);
+  --a1:#C6FF3D;
+  --a2:#FF6A1F;
+  --a3:#FFD23D;
+  --fh:"Space Grotesk",system-ui,sans-serif;
+  --fb:"Space Grotesk",system-ui,sans-serif;
+}

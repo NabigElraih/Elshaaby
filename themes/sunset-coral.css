@@ -1,0 +1,33 @@
+/* Sunset Coral: Warm, sunny and playful. Coral, hot pink and amber on soft cream. */
+/* google-fonts: Outfit:wght@400;500;700;800 */
+:root{
+  --bg:#FFF6F0;
+  --bg2:#FFE3D6;
+  --surface:#FFFFFF;
+  --ink:#2A1420;
+  --muted:#6F4F5B;
+  --line:#F3D9CF;
+  --accent:#D6382F;
+  --accent-ink:#FFFFFF;
+  --gold:#FF9A8F;
+  --gold2:#FF3D8B;
+  --brand:#D6382F;
+  --brand-ink:#FFFFFF;
+  --brand-text:#C21F5C;
+  --tile:#FFEDE4;
+  --blush:#FF3D8B;
+  --burgundy:#C21F5C;
+  --cta1:#D6382F;
+  --cta2:#D81B72;
+  --cta-ink:#FFFFFF;
+  --c1:rgba(255,255,255,.78);
+  --c2:rgba(255,205,190,.42);
+  --c3:rgba(255,170,205,.36);
+  --stroke:rgba(255,255,255,.95);
+  --shadow:0 24px 44px -24px rgba(216,27,114,.55);
+  --a1:#FF5A4E;
+  --a2:#FF3D8B;
+  --a3:#FFB020;
+  --fh:"Outfit",system-ui,sans-serif;
+  --fb:"Outfit",system-ui,sans-serif;
+}

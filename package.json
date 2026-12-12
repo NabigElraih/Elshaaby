@@ -1,0 +1,19 @@
+{
+  "name": "elshaaby-store",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node tests/run.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "latest",
+    "express": "^4.19.2",
+    "nodemailer": "latest",
+    "stripe": "latest"
+  }
+}

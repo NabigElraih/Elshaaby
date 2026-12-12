@@ -1,0 +1,7 @@
+.env
+node_modules
+data/orders.json
+data/rates.json
+data/catalog.json
+data/uploads
+data/merchants.json

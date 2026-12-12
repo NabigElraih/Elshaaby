@@ -1,0 +1,34 @@
+/* Midnight Aurora: Dark, electric and bold. Violet, magenta and cyan glow on deep navy. */
+/* google-fonts: Plus+Jakarta+Sans:wght@400;500;700;800 */
+/* mode: dark */
+:root{
+  --bg:#0A0E1F;
+  --bg2:#141A3D;
+  --surface:#141A3D;
+  --ink:#F4F6FF;
+  --muted:#B4BCDD;
+  --line:#2A3262;
+  --accent:#6C4DF0;
+  --accent-ink:#FFFFFF;
+  --gold:#6F5CD6;
+  --gold2:#FF4FD8;
+  --brand:#6C4DF0;
+  --brand-ink:#FFFFFF;
+  --brand-text:#7EE3FF;
+  --tile:#1A2150;
+  --blush:#FF4FD8;
+  --burgundy:#FF7A9A;
+  --cta1:#6C4DF0;
+  --cta2:#C72EB1;
+  --cta-ink:#FFFFFF;
+  --c1:rgba(124,92,255,.30);
+  --c2:rgba(255,79,216,.10);
+  --c3:rgba(61,217,255,.12);
+  --stroke:rgba(255,255,255,.18);
+  --shadow:0 24px 50px -22px rgba(124,92,255,.7);
+  --a1:#7C5CFF;
+  --a2:#FF4FD8;
+  --a3:#3DD9FF;
+  --fh:"Plus Jakarta Sans",system-ui,sans-serif;
+  --fb:"Plus Jakarta Sans",system-ui,sans-serif;
+}
